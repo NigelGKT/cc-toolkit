@@ -47,9 +47,10 @@ Present what orientation + Stage 0 turned up, then ask the following dimensions 
 1. **Scope** — how much of the plan to execute this run: all of it, a named subset, or a named risk tier if the plan already has one. If the plan has its own risk tiering (e.g. low/medium/high-risk buckets), surface it and recommend starting with the lowest tier rather than everything at once.
 2. **Isolation** — where the work happens relative to any live counterpart and relative to the current branch: a dedicated branch, a dedicated worktree, or (if already working from a separate clone) nothing extra needed. Base the recommendation on Stage 0's findings, not a fixed default — sharing a working directory with something live pushes toward a worktree; already-separate pushes toward a plain branch.
 3. **Commit cadence** — one commit per verified item (recommended: bisectable, easiest to pinpoint if something goes wrong over a long run), one commit at the end, or no auto-commits at all.
-4. **Verification style** — what "verified" means per item, calibrated to what Stage 0/orientation actually found: a real test suite → run it; none → static checks plus targeted before/after equivalence tests, always baselined *before* editing so a later failure can be attributed correctly. If a live counterpart exists, explicitly exclude live launches from per-item verification and reserve one supervised end-to-end check for after the loop ends.
+4. **Verification style** — what "verified" means per item, calibrated to what Stage 0/orientation actually found: a real test suite → run it, and if the superpowers plugin is installed also offer the stricter option of test-first per item via `superpowers:test-driven-development`; none → static checks plus targeted before/after equivalence tests, always baselined *before* editing so a later failure can be attributed correctly. If a live counterpart exists, explicitly exclude live launches from per-item verification and reserve one supervised end-to-end check for after the loop ends.
 5. **Guardrails** — hard constraints pulled from the project's own docs (frozen contracts, forbidden operations, path conventions, deletion policies, anything the project has explicitly said not to touch). Quote them verbatim into the goal spec — don't paraphrase, and don't rely on remembering them from a docs file three files away once context starts compressing.
 6. **Durable checkpoint** — where progress gets logged as the loop runs. Default to the existing convention found during orientation; only propose a new file if nothing fits.
+7. **Review cadence** (only offer if the superpowers plugin is installed) — whether to dispatch a reviewer subagent via `superpowers:requesting-code-review`: none (recommended default — lowest token cost), close-out only (one review of the full run diff in Stage 4), or per-item (review each commit as it lands — highest cost, reserve for high-risk tiers).
 
 **Do not proceed past this stage without the user's answers.** This is the skill's one approval gate. Once through it, don't stop to re-ask about anything already in scope — that defeats the point of an autonomous run.
 
@@ -71,7 +72,7 @@ For each item in scope, in order:
 
 1. **Locate** — find the current code/location for real. If the plan is stale (per the orientation check), re-verify against current line numbers/names rather than trusting old references blindly.
 2. **Implement** — the surgical change the item scopes, nothing beyond it.
-3. **Verify** — per the Stage 1 verification style. Never skip this to save time, even on something that looks trivial.
+3. **Verify** — per the Stage 1 verification style. Never skip this to save time, even on something that looks trivial. If verification fails on an in-scope item, don't pattern-match a fix and retry: invoke `superpowers:systematic-debugging` if the plugin is installed (load it on failure only, not every iteration — it's dead weight on items that pass), otherwise apply its shape manually — reproduce, isolate the root cause, then fix. Failures that require stepping outside the authorized scope still stop the loop per the existing rule.
 4. **Commit** — stage specific files by name only, never `-A`/`.` (this is what protects the commit from sweeping in unrelated pre-existing dirty state that has nothing to do with the goal). Commit message identifies the item.
 5. **Checkpoint** — append a line to the durable-checkpoint doc recording what landed and how it was verified, so progress is legible to the user (and to a future you) without replaying the whole conversation.
 
@@ -88,16 +89,17 @@ Drive this via `/loop` dynamic mode — self-paced, using `ScheduleWakeup` betwe
 
 When every item is done:
 
-- Run one final verification pass across **all** changed files together, not just per-item — a full compile/build/lint pass catches cross-item interactions that individual per-item checks can miss.
+- Run one final verification pass across **all** changed files together, not just per-item — a full compile/build/lint pass catches cross-item interactions that individual per-item checks can miss. If the superpowers plugin is installed, run this under `superpowers:verification-before-completion`: execute the verification commands and confirm their output *before* declaring the goal achieved — no success claims without evidence.
+- If Stage 1's review cadence chose close-out review, dispatch it now via `superpowers:requesting-code-review` against the full run diff, and fold any confirmed findings back through the Stage 3 loop before closing.
 - Write a closing summary into the durable checkpoint: what landed, and what's explicitly still pending (a supervised live test, a merge decision, a push decision — whatever Stage 0/1 deferred to a manual step).
-- Hand off to the project's own wrap-up flow (e.g. `/s.wrap-up`) for broader session bookkeeping — CLAUDE.md updates, commit-message drafting. This skill's job ends at "goal achieved and checkpointed"; don't duplicate wrap-up's stages here.
+- Hand off to the project's own wrap-up flow (e.g. `/s.wrap-up`) for broader session bookkeeping — CLAUDE.md updates, commit-message drafting. This skill's job ends at "goal achieved and checkpointed"; don't duplicate wrap-up's stages here. Never chain `superpowers:finishing-a-development-branch` at close-out — it presents and executes merge/PR options, which collides with this skill's never-merge/never-push boundary; merge and push remain separate, explicit asks from the user.
 - State plainly, in the user's own language, exactly what still stands between "goal achieved" and "fully shipped." Never assume or take those remaining steps yourself.
 
 ---
 
 ## If no plan exists yet
 
-This skill assumes a plan/backlog item already exists. If invoked with nothing concrete to execute, don't invent scope — say so plainly, and suggest a short planning pass first (Plan mode, a scoped audit, or just talking through what the goal should contain) before re-invoking this skill once something is actually written down.
+This skill assumes a plan/backlog item already exists. If invoked with nothing concrete to execute, don't invent scope — say so plainly, and suggest a short planning pass first before re-invoking this skill once something is actually written down. If the superpowers plugin is installed, the recommended pre-step is `superpowers:brainstorming` → `superpowers:writing-plans` — writing-plans produces exactly the bite-sized, independently verifiable task shape Stage 3 executes best. Otherwise: Plan mode, a scoped audit, or just talking through what the goal should contain.
 
 ---
 

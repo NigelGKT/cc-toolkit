@@ -201,6 +201,10 @@
   },
   "active": "a841813fe16bb987",
   "lastOpenFiles": [
+    "concepts/plan-mode-output-durability.md",
+    "syntheses/2026-07-21-session-venv-setup-centralization.md",
+    "playbooks/venv-setup-workflow.md",
+    "syntheses/2026-07-20-session-refactor-playbooks-and-promotion-autoapply.md",
     "index.md.tmp.142276.dc2380304cff",
     "playbooks/behaviour-preserving-refactor-workflow.md",
     "log.md",

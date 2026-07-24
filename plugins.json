@@ -1,8 +1,11 @@
 ﻿{
     "marketplaces":  {
+                         "claude-plugins-official":  "anthropics/claude-plugins-official",
                          "obsidian-skills":  "kepano/obsidian-skills"
                      },
     "plugins":  [
-                    "obsidian@obsidian-skills"
+                    "frontend-design@claude-plugins-official",
+                    "obsidian@obsidian-skills",
+                    "superpowers@claude-plugins-official"
                 ]
 }

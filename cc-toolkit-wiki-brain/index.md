@@ -1,7 +1,7 @@
 # Global Brain — Index
 
 The cross-project knowledge well. Deploys to every machine via `cc-toolkit`.
-Last updated: 2026-07-21.
+Last updated: 2026-07-25.
 
 ## Concepts
 
@@ -50,3 +50,4 @@ How the toolkit has failed — open questions with evidence attached, **not** se
 - [[syntheses/2026-07-20-session-wiki-brain-lint-and-log-restructure]] — first `s.wiki` lint pass on this brain (9 findings, 7 fixed); `log.md` re-sorted to strict chronological order; `brain.base` added for a live sortable/filterable page-state view (v1.23.0)
 - [[syntheses/2026-07-20-session-refactor-playbooks-and-promotion-autoapply]] — 2 new playbooks (behaviour-preserving refactor workflow, prove-empty-diff-before-consolidating); `s.wrap-up` Part C now applies prose promotions on confirmation instead of flag-only (v1.24.0)
 - [[syntheses/2026-07-21-session-venv-setup-centralization]] — `new-pyproject.ps1` folded into cc-toolkit as `scripts/new-pyproject.ps1` + new `s.venv-setup` skill; `README.md` staleness fixed (repo-first workflow, folder tree); new `venv-setup-workflow` playbook (v1.25.0)
+- [[syntheses/2026-07-25-session-superpowers-integration]] — `s.goal-run` gains superpowers process-skill hooks (TDD option, review cadence, systematic-debugging, verification-before-completion); `superpowers` + `frontend-design` plugins registered in `plugins.json`; skills-catalog stale Part C line fixed (v1.26.0)

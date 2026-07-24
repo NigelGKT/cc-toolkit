@@ -2,14 +2,14 @@
 type: harness
 tags: [skills, s.wiki, s.wrap-up, s.goal-run, s.ship-cc-tlkit, s.venv-setup, obsidian, catalog]
 origin: GKT cc-toolkit (harness process mapping, 2026)
-updated: 2026-07-21
+updated: 2026-07-25
 status: stable
 ---
 
 # Skills Catalog
 
 What each global skill (`~/.claude/skills/`, deployed by `cc-toolkit`) does, what triggers it,
-and its internal flow. Five user-authored skills plus one installed plugin bundle.
+and its internal flow. Five user-authored skills plus three installed plugin bundles.
 
 ## `s.wiki` — the wiki engine
 
@@ -46,8 +46,11 @@ itself — staging and pushing stay manual.
    - **A** — what changed this session (from the diff/tool-call record, never from memory).
    - **B** — what will change in `CLAUDE.md`/`STATUS.md` (respecting the tier split: volatile
      state → `STATUS.md` if it exists, stable rules → `CLAUDE.md`).
-   - **C** — promote candidates to `cc-toolkit-wiki-brain` (flag-only, never auto-applied —
-     this is the mechanism that feeds the global brain from every project).
+   - **C** — promote candidates to `cc-toolkit-wiki-brain` — the mechanism that feeds the
+     global brain from every project. Prose promotions (`concepts/`/`playbooks/`) are
+     auto-applied on the single confirmation, authored directly in the repo clone (since
+     v1.24.0); code/contract promotions (commands, skills, global-`CLAUDE.md` rules) stay
+     flag-only for manual action.
 4. **On confirmation:** writes the tier files, drafts a copy-paste commit message matching
    the project's existing style, tells the user the re-anchor point for next session (prefers
    `STATUS.md`).
@@ -76,6 +79,14 @@ never merge, never push, never force, never delete files — always separate man
    `-A`) → checkpoint. Self-paced via `/loop` + `ScheduleWakeup`.
 5. **Close-out:** full verification pass across all changed files together, closing summary,
    hands off to `s.wrap-up` for session bookkeeping — does not duplicate it.
+
+When the `superpowers` plugin is installed, the skill hooks its process skills at fixed
+points: TDD as an optional per-item verification style, an optional review-cadence interview
+dimension (none / close-out / per-item), `systematic-debugging` on a per-item verification
+failure (loaded on failure only), `verification-before-completion` for the close-out pass,
+and `brainstorming` → `writing-plans` as the recommended pre-step when no plan exists.
+`finishing-a-development-branch` is explicitly never chained — it executes merge/PR options,
+which collides with the never-merge/never-push boundary.
 
 ## `s.ship-cc-tlkit` — the cc-toolkit release conductor
 
@@ -135,6 +146,24 @@ agents, no commands:
 
 These are general Obsidian ergonomics, not specific to any one wiki brain — they apply
 equally to this global brain and any project brain `s.wiki` scaffolds.
+
+## `superpowers@claude-plugins-official` — installed plugin bundle
+
+**Source:** marketplace `anthropics/claude-plugins-official`, installed user-scope. A
+process-skill library: `brainstorming`, `writing-plans`, `executing-plans`,
+`test-driven-development`, `systematic-debugging`, `verification-before-completion`,
+`requesting-code-review` / `receiving-code-review`, `using-git-worktrees`,
+`dispatching-parallel-agents`, `subagent-driven-development`,
+`finishing-a-development-branch`, `writing-skills`, plus the `using-superpowers` meta-skill,
+which injects at session start and mandates checking for an applicable skill before any
+response. User instructions (`CLAUDE.md`) still take precedence over its skills.
+`s.goal-run` hooks several of these at fixed points (see its section above).
+
+## `frontend-design@claude-plugins-official` — installed plugin bundle
+
+**Source:** marketplace `anthropics/claude-plugins-official`, installed user-scope. One
+skill: distinctive, intentional visual design guidance for building or reshaping UI —
+aesthetic direction, typography, avoiding templated-default looks.
 
 ## Related
 - [[memory-architecture]] — `s.wiki` is the engine behind the three-tier convention's long-term layer
