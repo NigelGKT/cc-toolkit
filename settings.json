@@ -1,12 +1,57 @@
 {
-  "model": "opus",
-  "statusLine": {
-    "type": "command",
-    "command": "node ~/.claude/statusline.js"
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git show*)",
+      "Bash(git branch*)",
+      "Bash(git remote*)",
+      "Bash(git worktree*)",
+      "Bash(ls*)",
+      "Bash(dir*)",
+      "Bash(wc*)",
+      "Bash(head*)",
+      "Bash(tail*)",
+      "Bash(du*)",
+      "Bash(date*)",
+      "Bash(node --version)",
+      "Bash(python --version)",
+      "Bash(cat*)",
+      "Bash(find*)",
+      "Bash(pwd*)",
+      "Bash(which*)",
+      "Bash(grep*)",
+      "Bash(npm list*)",
+      "Bash(npm view*)",
+      "Bash(pip show*)",
+      "Bash(pip list*)",
+      "PowerShell(Get-ChildItem*)",
+      "PowerShell(Get-Content*)",
+      "PowerShell(Get-Command*)",
+      "PowerShell(Test-Path*)",
+      "PowerShell(Get-CimInstance*)",
+      "PowerShell(git status*)",
+      "PowerShell(git log*)",
+      "PowerShell(git diff*)",
+      "PowerShell(Get-Location*)",
+      "PowerShell(Select-String*)",
+      "PowerShell(Get-Item*)",
+      "WebFetch(domain:code.claude.com)",
+      "WebFetch(domain:docs.claude.com)",
+      "WebFetch(domain:claude.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)"
+    ],
+    "deny": [
+      "Bash(*cleanup.ps1*)",
+      "Bash(*cleanup.sh*)",
+      "PowerShell(*cleanup.ps1*)",
+      "PowerShell(*cleanup.sh*)"
+    ]
   },
-  "agentPushNotifEnabled": true,
-  "inputNeededNotifEnabled": true,
-  "effortLevel": "high",
+  "model": "sonnet",
   "hooks": {
     "SessionStart": [
       {
@@ -17,40 +62,52 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.claude/hooks/read-classifier.js"
+          }
+        ]
+      },
+      {
+        "matcher": "PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.claude/hooks/read-classifier.js"
+          }
+        ]
+      }
     ]
   },
-  "permissions": {
-    "deny": [
-      "Bash(*cleanup.ps1*)",
-      "Bash(*cleanup.sh*)",
-      "PowerShell(*cleanup.ps1*)",
-      "PowerShell(*cleanup.sh*)"
-    ],
-    "allow": [
-      "Bash(git status*)",
-      "Bash(git log*)",
-      "Bash(git diff*)",
-      "Bash(git show*)",
-      "Bash(git branch*)",
-      "Bash(git remote -v)",
-      "Bash(git worktree list)",
-      "Bash(ls*)",
-      "Bash(dir*)",
-      "Bash(wc*)",
-      "Bash(head*)",
-      "Bash(tail*)",
-      "Bash(du*)",
-      "Bash(date*)",
-      "Bash(node --version)",
-      "Bash(python --version)",
-      "PowerShell(Get-ChildItem*)",
-      "PowerShell(Get-Content*)",
-      "PowerShell(Get-Command*)",
-      "PowerShell(Test-Path*)",
-      "PowerShell(Get-CimInstance*)",
-      "PowerShell(git status*)",
-      "PowerShell(git log*)",
-      "PowerShell(git diff*)"
-    ]
-  }
+  "statusLine": {
+    "type": "command",
+    "command": "node ~/.claude/statusline.js"
+  },
+  "enabledPlugins": {
+    "obsidian@obsidian-skills": true,
+    "frontend-design@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "obsidian-skills": {
+      "source": {
+        "source": "github",
+        "repo": "kepano/obsidian-skills"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
 }
