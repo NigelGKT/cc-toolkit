@@ -5,6 +5,13 @@ where `op` ∈ {bootstrap, ingest, promote, query, lint, manual}. For a live, so
 of current page state (type/status/updated/origin/tags), see [[brain.base]] — this log stays the
 append-only record of *what happened and why*, which a Base view can't reconstruct.
 
+## [2026-08-04 15:20] ingest | Session note — read/write permission split via PreToolUse classifier hook
+- Session: [[syntheses/2026-08-04-session-read-write-permission-hook]]
+- Updated: [[harness/hooks-and-permissions]] (new `PreToolUse` hook entry, expanded `allow`-list
+  description, usage-mined `WebFetch` domain rules), [[index]]
+- New: `hooks/read-classifier.js`; `setup.ps1`'s `$ToolkitItems` gained `'hooks'` (real sync gap
+  found mid-session — the directory wasn't tracked at all)
+
 ## [2026-07-25 00:25] ingest | Session note — superpowers integration ship (s.goal-run hooks + plugin registration)
 - Session: [[syntheses/2026-07-25-session-superpowers-integration]]
 - Updated: [[harness/skills-catalog]] (2 new plugin-bundle entries, s.goal-run hook note, stale Part C line fixed), [[index]]

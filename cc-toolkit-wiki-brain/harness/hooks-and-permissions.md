@@ -2,7 +2,7 @@
 type: harness
 tags: [hooks, permissions, settings, statusline, settings-local]
 origin: GKT cc-toolkit (harness process mapping, 2026)
-updated: 2026-07-18
+updated: 2026-08-04
 status: stable
 ---
 
@@ -40,6 +40,16 @@ Configured today:
   inherit it — see [[../incidents/2026-07-16-self-description-drift]]), then delegates to
   `setup.ps1 -Check`: a silent, once-per-24h, side-effect-free drift verdict. Wrapped so any
   internal error is swallowed — a hook must never break session start.
+- **`PreToolUse`** (`settings.json`, shared, matchers `Bash` + `PowerShell`) →
+  `hooks/read-classifier.js`. A fallback that only runs for commands the static `allow` list
+  below doesn't already cover. Splits compound commands on shell separators (`&& || ; | |& &`),
+  allows only if every resulting token is a recognized read-only verb (git/npm/pip
+  subcommand-scoped), and treats a redirect to a real path as a write signal. Emits
+  `permissionDecision: "allow"` on a clean read; emits nothing (falls through to the normal
+  prompt) on anything unrecognized or matching a write signal — **default-on-doubt is `ask`,
+  never a silent `allow`**. See the 2026-08-04 session note for the design rationale and the
+  gap this closed (compound/piped/redirected read commands that a static prefix rule can't
+  match, e.g. `ls -d "..." 2>/dev/null`).
 - **`PostToolUse`** (`settings.local.json`, machine-local, matcher `"*"`) → reads the event
   JSON off stdin and appends one line (`{type, tool, sessionId, timestamp}`) to
   `~/.claude/.dashboard-events.jsonl`.
@@ -55,11 +65,17 @@ deploy.
 `PowerShell(...)` command patterns:
 
 - **`allow`** — auto-approved without prompting. Everything currently listed is read-only
-  inspection: `git status/log/diff/show/branch/remote -v/worktree list`, `ls`, `dir`, `wc`,
-  `head`, `tail`, `du`, `date`, version checks (`node --version`, `python --version`), and the
-  PowerShell equivalents (`Get-ChildItem`, `Get-Content`, `Get-Command`, `Test-Path`,
-  `Get-CimInstance`, plus the same three `git` read commands). Nothing that mutates state is
-  on this list.
+  inspection: `git status/log/diff/show/branch/remote*/worktree*`, `ls`, `dir`, `cat`, `find`,
+  `pwd`, `which`, `grep`, `wc`, `head`, `tail`, `du`, `date`, version/list checks (`node
+  --version`, `python --version`, `npm list/view`, `pip list/show`), and the PowerShell
+  equivalents (`Get-ChildItem`, `Get-Content`, `Get-Command`, `Test-Path`, `Get-CimInstance`,
+  `Get-Location`, `Select-String`, `Get-Item`, plus the same `git` read commands). Also
+  6 `WebFetch(domain:...)` rules (`code.claude.com`, `docs.claude.com`, `claude.com`,
+  `github.com`, `raw.githubusercontent.com`, `api.github.com`) — chosen from mining actual
+  transcript history rather than guessing, so the list matches real usage instead of padding
+  it with domains hit once. Nothing that mutates state is on this list; anything a static rule
+  here doesn't cover falls to the `PreToolUse` classifier hook above before hitting the
+  interactive prompt.
 - **`deny`** — refused outright, in both Bash and PowerShell form: any invocation matching
   `*cleanup.ps1*` or `*cleanup.sh*`. This is the tool-level enforcement of the same rule
   `s.ship-cc-tlkit` states in prose ("never run `cleanup.ps1`") — belt-and-suspenders, not
@@ -86,6 +102,8 @@ than rendered empty.
 
 ## Related
 - [[harness-overview]] — anchor note; the "pieces, briefly" section this page expands on
+- [[../syntheses/2026-08-04-session-read-write-permission-hook]] — the `PreToolUse`
+  read-classifier hook design + the `hooks/` toolkit-item gap it surfaced
 - [[session-lifecycle]] — what a session does under this permission/hook surface
 - [[../incidents/2026-07-16-self-description-drift]] — the `CC_TOOLKIT_HOME` env-vs-persisted-scope failure the `SessionStart` hook had to be fixed for
 - [[../playbooks/cc-toolkit-deploy-lifecycle]] — what deploy/harvest do and don't touch (`$NeverTouch`, `$SettingsRuntimeKeys`)
