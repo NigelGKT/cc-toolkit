@@ -11,6 +11,7 @@ Last updated: 2026-08-04.
 - [[concepts/declarative-intent-over-materialized-state]] — version declarative intent; rehydrate heavy/machine-specific state on deploy (npm lockfile pattern)
 - [[concepts/harvest-mirrors-disk-filter-at-commit]] — a mirroring scanner reads its source 1:1, unfiltered; exclusion rules apply once, at commit/publish, not at scan time
 - [[concepts/plan-mode-output-durability]] — plan-mode output is transient; freeze a dated, versioned copy into the project's own durable memory before it can be lost
+- [[concepts/file-exists-means-valid-fetch]] — make a fetched file's existence prove it's valid & complete: one validity predicate for skip + post-download, atomic temp→rename, retry re-issues the request
 
 ## Playbooks
 
@@ -20,6 +21,7 @@ Client-agnostic lessons and checklists — see [[playbooks/README|playbooks/]] f
 - [[playbooks/prove-empty-diff-before-consolidating]] — before merging diverged duplicate code, prove the observable diff is empty: trace upstream (can the divergent input occur?) + downstream (does a shared formatter already normalize it?) before consolidating
 - [[playbooks/behaviour-preserving-refactor-workflow]] — tiered, equivalence-verified loop for refactoring a live system without changing observable behaviour: recon the live counterpart, re-verify stale audits, per-item verify+commit, human gate for what no harness covers
 - [[playbooks/venv-setup-workflow]] — Python venv/requirements.txt setup via `scripts/new-pyproject.ps1` + `/s.venv-setup`: import-scan-driven sync, one-package-at-a-time install, delete-and-rerun on breakage
+- [[playbooks/ingest-drifting-feeds-by-name]] — parse external feeds by column name against a canonical union (subset OK, flag unknown cols); profile signal-vs-noise before designing output
 
 ## Harness
 
