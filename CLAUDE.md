@@ -29,11 +29,16 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
   or per step. Anything outside the approved scope still needs its own proposal.
 
 ## Output style
-- Lead with plain English: what changes, why it matters, any risk — 3 bullets max.
+- **Bottom Line by default:** every reply leads with the conclusion in plain,
+  layman's English — no narrative, no step-by-step, no technical depth — unless
+  I explicitly ask to expand ("go deeper", "more detail", "walk me through it").
+  Scope: conversational replies only — generated artifacts (wiki notes, commit
+  messages, plans, review findings, skill outputs) keep their own required format
+  and detail level.
+- Default reply: what changes, why it matters, any risk — 3 bullets max.
 - Proposals use: `[FILE] what changes → effect. Risk: X.`
-- No narrative, no re-explaining code I already know. Skip "this works because…".
-- Technical depth (file:line refs, code blocks, internals) only when I ask:
-  "go deeper", "more detail", "walk me through it".
+- Skip "this works because…" and re-explaining code I already know.
+- Technical depth (file:line refs, code blocks, internals) only on request.
 
 ## Efficiency (outcome-per-token)
 - Optimise the ratio goal-hit-rate ÷ tokens, not raw token count. Hit the goal
