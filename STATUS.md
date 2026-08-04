@@ -5,43 +5,54 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-07-25.
+> Last updated: 2026-08-04.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: v1.26.0 — superpowers integration.**
-  - **`s.goal-run` hooks the `superpowers` plugin's process skills** at fixed points: optional
-    TDD per-item verification, a new review-cadence interview dimension (none / close-out /
-    per-item), `systematic-debugging` on verification failure, `verification-before-completion`
-    at close-out, `brainstorming` → `writing-plans` as the no-plan pre-step. Explicit boundary:
-    `finishing-a-development-branch` is never chained (collides with never-merge/never-push).
-  - **`plugins.json` now records** marketplace `claude-plugins-official` + plugins `superpowers`
-    and `frontend-design`, alongside `obsidian@obsidian-skills`.
-  - **`harness/skills-catalog.md`** — two new plugin-bundle entries + `s.goal-run` hook note;
-    fixed a stale line (still called `s.wrap-up` Part C flag-only, superseded in v1.24.0).
-- **Prior: v1.25.0** — venv-setup centralized into cc-toolkit (`scripts/new-pyproject.ps1` +
-  `s.venv-setup` skill + `venv-setup-workflow` playbook); stale README fixed. Followed by an
-  unversioned fix making `s.wrap-up` prose promotions author in the repo clone, not the deploy
-  copy. Run `git log` for the full trail.
+- **Latest: v1.27.0 — read/write permission split via `PreToolUse` classifier hook.**
+  - **`hooks/read-classifier.js`** (new) — `PreToolUse` fallback for `Bash`+`PowerShell`: splits
+    compound commands on shell separators, auto-allows only if every token is a recognized
+    read-only verb (git/npm/pip subcommand-scoped), treats a redirect to a real path as a write
+    signal. Default-on-doubt is `ask`, never a silent `allow` — closes the gap where a compound
+    or redirected read command (e.g. `ls -d "..." 2>/dev/null`) couldn't match a static prefix
+    rule and prompted anyway, without adopting a default-allow-unless-denylisted model.
+  - **`settings.json` `permissions.allow`** expanded (more safe Bash/PowerShell prefixes) plus
+    6 `WebFetch(domain:...)` rules chosen from mining real transcript history (37 calls, 8
+    domains) rather than guessing.
+  - **`setup.ps1`'s `$ToolkitItems`** gained `'hooks'` — real gap found mid-session: the
+    directory wasn't tracked by harvest/deploy at all, so the new hook file wouldn't have
+    round-tripped without this.
+- **Prior: v1.26.0** — superpowers integration: `s.goal-run` hooks the `superpowers` plugin's
+  process skills (TDD option, review-cadence dimension, `systematic-debugging`,
+  `verification-before-completion`); `plugins.json` registers `superpowers` + `frontend-design`;
+  `skills-catalog.md` stale line fixed. Run `git log` for the full trail.
 
 ## Next step
 
+- **Watch `read-classifier.js`'s false-fallthrough rate** — the verb whitelist is deliberately
+  narrow; if legitimate reads keep landing on `ask`, extend `READ_VERBS`/`SCOPED_SUBCOMMANDS`
+  rather than widening the write-signal denylist (keeps default-on-doubt at `ask`).
 - **Smoke-test `/s.venv-setup`** against a real project once deployed (e.g. re-run against the
   Bursa derivatives scraper, which already has a `.venv`) to confirm the skill's path resolution
   works end-to-end, not just the standalone script.
 - **First real `s.goal-run` exercise of the superpowers hooks** — next autonomous run should
   confirm the review-cadence dimension and failure-path `systematic-debugging` load behave as
   written.
-- **Follow-up (flagged, not started):** audit whether "prefer the repo clone" should remain the
-  *stated default* in `wiki-schema.md`/`cc-toolkit-deploy-lifecycle.md` — recent practice (both
-  playbooks above, the new `s.wrap-up` write path) increasingly authors `~/.claude`-first, and the
-  2026-07-20 13:00 decision already chose to keep both workflows rather than collapse to one.
 
 ## Open threads
 
+- **Follow-up (flagged, not started):** audit whether "prefer the repo clone" should remain the
+  *stated default* in `wiki-schema.md`/`cc-toolkit-deploy-lifecycle.md` — recent practice
+  increasingly authors `~/.claude`-first, and the 2026-07-20 13:00 decision already chose to keep
+  both workflows rather than collapse to one.
+- **`worktree.bgIsolation: "none"` didn't hot-reload mid-session** — a background session hit the
+  isolation guard, the setting was added to this repo's `.claude/settings.json` to disable it, but
+  the guard kept firing for the rest of that same session (worked around by capturing the diff and
+  replaying it in a worktree instead). Unconfirmed whether it takes effect from the next session
+  onward — worth a quick re-check next time this repo is touched from a background job.
 - **`s.ship-cc-tlkit` Step 1 wording** — it implies `-Harvest -Force` is unconditional. When a
   session authors **directly in the repo** (as several recent sessions' own did), harvest is a
   correct no-op and the dry-run says so; forcing it would only import noise. The skill should state
