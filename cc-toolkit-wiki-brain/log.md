@@ -5,6 +5,11 @@ where `op` ∈ {bootstrap, ingest, promote, query, lint, manual}. For a live, so
 of current page state (type/status/updated/origin/tags), see [[brain.base]] — this log stays the
 append-only record of *what happened and why*, which a Base view can't reconstruct.
 
+## [2026-08-05 21:00] promote | background-daemon-thread-for-stateless-admin-jobs + folding-external-wiki-before-decommission
+- New: [[concepts/background-daemon-thread-for-stateless-admin-jobs]], [[playbooks/folding-external-wiki-before-decommission]]
+- Origin: Propex Trading (PNL analytics engine — admin-triggered historic backfill job + Bursa scraper wiki fold-in, 2026)
+- Scrub: project/product/file/function names removed from bodies; origin retained in frontmatter
+
 ## [2026-08-04 18:15] promote | file-exists-means-valid fetch + ingest-drifting-feeds-by-name
 - New: [[concepts/file-exists-means-valid-fetch]], [[playbooks/ingest-drifting-feeds-by-name]]
 - Origin: Bursa Website Scrapes (daily derivatives CSV scraper, 2026)

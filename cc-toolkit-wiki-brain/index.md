@@ -1,7 +1,7 @@
 # Global Brain — Index
 
 The cross-project knowledge well. Deploys to every machine via `cc-toolkit`.
-Last updated: 2026-08-04.
+Last updated: 2026-08-05.
 
 ## Concepts
 
@@ -12,6 +12,7 @@ Last updated: 2026-08-04.
 - [[concepts/harvest-mirrors-disk-filter-at-commit]] — a mirroring scanner reads its source 1:1, unfiltered; exclusion rules apply once, at commit/publish, not at scan time
 - [[concepts/plan-mode-output-durability]] — plan-mode output is transient; freeze a dated, versioned copy into the project's own durable memory before it can be lost
 - [[concepts/file-exists-means-valid-fetch]] — make a fetched file's existence prove it's valid & complete: one validity predicate for skip + post-download, atomic temp→rename, retry re-issues the request
+- [[concepts/background-daemon-thread-for-stateless-admin-jobs]] — run a long admin-triggered job on a bare daemon thread when it touches zero live state; lock-guarded status dict, check-then-set inside one lock, catch `BaseException` so a stray failure can't pin the status at "running" forever
 
 ## Playbooks
 
@@ -22,6 +23,7 @@ Client-agnostic lessons and checklists — see [[playbooks/README|playbooks/]] f
 - [[playbooks/behaviour-preserving-refactor-workflow]] — tiered, equivalence-verified loop for refactoring a live system without changing observable behaviour: recon the live counterpart, re-verify stale audits, per-item verify+commit, human gate for what no harness covers
 - [[playbooks/venv-setup-workflow]] — Python venv/requirements.txt setup via `scripts/new-pyproject.ps1` + `/s.venv-setup`: import-scan-driven sync, one-package-at-a-time install, delete-and-rerun on breakage
 - [[playbooks/ingest-drifting-feeds-by-name]] — parse external feeds by column name against a canonical union (subset OK, flag unknown cols); profile signal-vs-noise before designing output
+- [[playbooks/folding-external-wiki-before-decommission]] — before retiring a satellite repo's wiki, verify its raw data made the trip byte-identical, migrate durable notes near-verbatim under the same filename, condense session history into one provenance note, and hand the actual decommission call to whoever owns it
 
 ## Harness
 
