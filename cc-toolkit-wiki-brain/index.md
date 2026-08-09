@@ -1,7 +1,7 @@
 # Global Brain — Index
 
 The cross-project knowledge well. Deploys to every machine via `cc-toolkit`.
-Last updated: 2026-08-05.
+Last updated: 2026-08-09.
 
 ## Concepts
 
@@ -13,6 +13,7 @@ Last updated: 2026-08-05.
 - [[concepts/plan-mode-output-durability]] — plan-mode output is transient; freeze a dated, versioned copy into the project's own durable memory before it can be lost
 - [[concepts/file-exists-means-valid-fetch]] — make a fetched file's existence prove it's valid & complete: one validity predicate for skip + post-download, atomic temp→rename, retry re-issues the request
 - [[concepts/background-daemon-thread-for-stateless-admin-jobs]] — run a long admin-triggered job on a bare daemon thread when it touches zero live state; lock-guarded status dict, check-then-set inside one lock, catch `BaseException` so a stray failure can't pin the status at "running" forever
+- [[concepts/css-custom-property-substitution-scope]] — `var()` inside a custom property resolves where it is *declared*, not where it's used, so a `:root`-only theme alias freezes one theme's literal and inherits it into the other; declare theme-dependent aliases in every theme block (and note undefined vars fail loudly on `background`, silently on `color`)
 
 ## Playbooks
 
@@ -24,6 +25,7 @@ Client-agnostic lessons and checklists — see [[playbooks/README|playbooks/]] f
 - [[playbooks/venv-setup-workflow]] — Python venv/requirements.txt setup via `scripts/new-pyproject.ps1` + `/s.venv-setup`: import-scan-driven sync, one-package-at-a-time install, delete-and-rerun on breakage
 - [[playbooks/ingest-drifting-feeds-by-name]] — parse external feeds by column name against a canonical union (subset OK, flag unknown cols); profile signal-vs-noise before designing output
 - [[playbooks/folding-external-wiki-before-decommission]] — before retiring a satellite repo's wiki, verify its raw data made the trip byte-identical, migrate durable notes near-verbatim under the same filename, condense session history into one provenance note, and hand the actual decommission call to whoever owns it
+- [[playbooks/pixel-diff-regression-for-no-build-frontends]] — restyling a single-file frontend with no tests: reuse the app's own persisted state snapshots as fixtures, prove zero noise by running twice unchanged, check surface *reachability* before trusting a zero diff, measure geometry rather than eyeballing it, and let the harness tell you when to abandon a planned change
 
 ## Harness
 

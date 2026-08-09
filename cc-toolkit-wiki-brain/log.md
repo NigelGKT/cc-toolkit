@@ -152,3 +152,9 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 - Scrub: client name, file/function/line references, and raw rate data removed from bodies; origin retained in frontmatter
 
 ## [2026-07-06 00:00] bootstrap | Global brain — cross-project distilled patterns & lessons
+
+## [2026-08-09 01:30] promote | CSS custom-property substitution scope + pixel-diff regression for no-build frontends
+- New pages: [[concepts/css-custom-property-substitution-scope]], [[playbooks/pixel-diff-regression-for-no-build-frontends]]
+- Updated: [[index]] (Concepts + Playbooks entries, Last updated)
+- Origin: Propex Trading (PNL analytics webapp, 2026) — W09 visual cleanup session, 2026-08-09.
+- Scope: The concept captures a CSS trap that cost two live-theme regressions in one session — `var()` inside a custom property is substituted at the element that DECLARES it, so a `:root`-only `--alias: var(--text)` bakes in the dark literal and inherits it into light theme, where a `body.light` override arrives too late. Failure is one-sided and invisible in the theme you authored in; worse, the aliases were previously *undefined*, and an undefined var() on an inherited property computes to `inherit` and accidentally tracked the theme correctly — so "fixing" it is what broke it. Corollary recorded: undefined vars fail loudly on non-inherited `background` (transparent surface) and silently on `color`. The playbook generalises the verification harness built alongside it: reuse the app's own persisted state snapshots as fixtures instead of capturing from production, prove zero noise by running twice unchanged before trusting anything, check surface reachability before believing a zero diff (a gated surface passes falsely), measure element geometry rather than eyeballing pixel counts (a font swap is a density change unless line-height is pinned), and treat "the harness says don't ship this step" as the tool working.
