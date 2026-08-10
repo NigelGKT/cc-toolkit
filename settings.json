@@ -1,51 +1,5 @@
 {
-  "model": "opus",
-  "statusLine": {
-    "type": "command",
-    "command": "node ~/.claude/statusline.js"
-  },
-  "agentPushNotifEnabled": true,
-  "inputNeededNotifEnabled": true,
-  "effortLevel": "high",
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -NoProfile -File ~/.claude/drift-check.ps1"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node ~/.claude/hooks/read-classifier.js"
-          }
-        ]
-      },
-      {
-        "matcher": "PowerShell",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node ~/.claude/hooks/read-classifier.js"
-          }
-        ]
-      }
-    ]
-  },
   "permissions": {
-    "deny": [
-      "Bash(*cleanup.ps1*)",
-      "Bash(*cleanup.sh*)",
-      "PowerShell(*cleanup.ps1*)",
-      "PowerShell(*cleanup.sh*)"
-    ],
     "allow": [
       "Bash(git status*)",
       "Bash(git log*)",
@@ -89,6 +43,71 @@
       "WebFetch(domain:github.com)",
       "WebFetch(domain:raw.githubusercontent.com)",
       "WebFetch(domain:api.github.com)"
+    ],
+    "deny": [
+      "Bash(*cleanup.ps1*)",
+      "Bash(*cleanup.sh*)",
+      "PowerShell(*cleanup.ps1*)",
+      "PowerShell(*cleanup.sh*)"
     ]
-  }
+  },
+  "model": "sonnet",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File ~/.claude/drift-check.ps1"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.claude/hooks/read-classifier.js"
+          }
+        ]
+      },
+      {
+        "matcher": "PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.claude/hooks/read-classifier.js"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "node ~/.claude/statusline.js"
+  },
+  "enabledPlugins": {
+    "obsidian@obsidian-skills": true,
+    "frontend-design@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "obsidian-skills": {
+      "source": {
+        "source": "github",
+        "repo": "kepano/obsidian-skills"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
 }

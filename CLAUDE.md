@@ -96,6 +96,26 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
 - Never hand-edit `CHANGELOG.md` or any file marked auto-generated - git owns
   that record (see Memory architecture).
 
+## Running processes (hard rule)
+- **Never launch a long-lived process from a tool call** — an app, server, engine,
+  watcher, or anything whose normal state is "still running". This includes
+  backgrounded runs. Ask me to start it in my own visible terminal and tell you
+  when it's up; then verify read-only (process list, port owners, an HTTP probe).
+- **Why:** a process started from a tool call is *headless* — it has no console
+  window, so I can neither see it nor Ctrl+C it, and it outlives the turn. On
+  2026-08-06 one such engine ran unnoticed for ~6 hours: it held its ports, kept
+  writing to shared state, and its child feed process held a data file locked,
+  breaking every retry of an unrelated job with `[WinError 32]` for three hours.
+  Nothing in the UI hinted the cause.
+- Short-lived commands that exit on their own (builds, tests, scripts, one-shot
+  CLIs) are fine — the rule is about processes that *don't* terminate.
+- If you ever do start something long-lived, kill it before ending the turn.
+  Leaving it up "so I can use it next" is never the helpful choice.
+- Forensic tell for a suspected headless process: its ancestry walks up to a
+  shell-snapshot script rather than a terminal. Confirm the command line, then
+  kill the whole tree — and check for orphaned child processes afterwards, since
+  they outlive the parent and are usually what holds the locks.
+
 ## When unsure
 - Clarify before implementing if anything is murky, contradictory, or looks
   redundant given existing code.

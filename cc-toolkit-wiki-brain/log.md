@@ -5,6 +5,16 @@ where `op` ∈ {bootstrap, ingest, promote, query, lint, manual}. For a live, so
 of current page state (type/status/updated/origin/tags), see [[brain.base]] — this log stays the
 append-only record of *what happened and why*, which a Base view can't reconstruct.
 
+## [2026-08-05 21:00] promote | background-daemon-thread-for-stateless-admin-jobs + folding-external-wiki-before-decommission
+- New: [[concepts/background-daemon-thread-for-stateless-admin-jobs]], [[playbooks/folding-external-wiki-before-decommission]]
+- Origin: Propex Trading (PNL analytics engine — admin-triggered historic backfill job + Bursa scraper wiki fold-in, 2026)
+- Scrub: project/product/file/function names removed from bodies; origin retained in frontmatter
+
+## [2026-08-04 18:15] promote | file-exists-means-valid fetch + ingest-drifting-feeds-by-name
+- New: [[concepts/file-exists-means-valid-fetch]], [[playbooks/ingest-drifting-feeds-by-name]]
+- Origin: Bursa Website Scrapes (daily derivatives CSV scraper, 2026)
+- Scrub: project/product/file names removed from bodies; origin retained in frontmatter
+
 ## [2026-08-04 15:20] ingest | Session note — read/write permission split via PreToolUse classifier hook
 - Session: [[syntheses/2026-08-04-session-read-write-permission-hook]]
 - Updated: [[harness/hooks-and-permissions]] (new `PreToolUse` hook entry, expanded `allow`-list
@@ -142,3 +152,9 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 - Scrub: client name, file/function/line references, and raw rate data removed from bodies; origin retained in frontmatter
 
 ## [2026-07-06 00:00] bootstrap | Global brain — cross-project distilled patterns & lessons
+
+## [2026-08-09 01:30] promote | CSS custom-property substitution scope + pixel-diff regression for no-build frontends
+- New pages: [[concepts/css-custom-property-substitution-scope]], [[playbooks/pixel-diff-regression-for-no-build-frontends]]
+- Updated: [[index]] (Concepts + Playbooks entries, Last updated)
+- Origin: Propex Trading (PNL analytics webapp, 2026) — W09 visual cleanup session, 2026-08-09.
+- Scope: The concept captures a CSS trap that cost two live-theme regressions in one session — `var()` inside a custom property is substituted at the element that DECLARES it, so a `:root`-only `--alias: var(--text)` bakes in the dark literal and inherits it into light theme, where a `body.light` override arrives too late. Failure is one-sided and invisible in the theme you authored in; worse, the aliases were previously *undefined*, and an undefined var() on an inherited property computes to `inherit` and accidentally tracked the theme correctly — so "fixing" it is what broke it. Corollary recorded: undefined vars fail loudly on non-inherited `background` (transparent surface) and silently on `color`. The playbook generalises the verification harness built alongside it: reuse the app's own persisted state snapshots as fixtures instead of capturing from production, prove zero noise by running twice unchanged before trusting anything, check surface reachability before believing a zero diff (a gated surface passes falsely), measure element geometry rather than eyeballing pixel counts (a font swap is a density change unless line-height is pinned), and treat "the harness says don't ship this step" as the tool working.
