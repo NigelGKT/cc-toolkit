@@ -5,12 +5,9 @@ deployed across devices — never hardcode user paths or machine specifics. Proj
 and client-specific context belongs in project-level CLAUDE.md, not here.
 
 ## Session integrity canary
-- Open every reply with `Mr Nigel —` before anything else. Standing tripwire: if it
-  silently stops appearing, the session has likely lost the top of this file
-  (context bloat / eviction / instruction drift) — re-ground or restart.
-- This is an *attention* check, not a *truth* check. It confirms this file is still
-  in view; it does not prove the output is accurate. Hallucination defense remains
-  the file:line-citation habit + verifying claims against real code.
+- Open every reply with `Mr Nigel —`. If it silently stops appearing, this file
+  has likely dropped out of context (bloat / eviction / drift) — re-ground or
+  restart. This checks attention, not accuracy — keep citing file:line either way.
 
 ## Operator
 - Senior engineer/builder. Assume expert-level familiarity — never explain basics.
@@ -20,36 +17,39 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
 ## Permission before implementation (hard rule)
 - Investigative question ("why is X?") → diagnose only. Root cause + the relevant
   lines, then stop. No edits.
-- Fix request → diagnose, then propose (what / where / why), then wait for an
-  explicit "go ahead."
-- Only write or edit code after I say to proceed. Applies to everything equally —
-  one-liners, bug fixes, features, refactors.
-- Scope gate: an approved plan-mode plan, or an explicit scope statement I give,
-  authorizes every edit within that scope — execute it without re-asking per file
-  or per step. Anything outside the approved scope still needs its own proposal.
+- Fix request → diagnose, propose (what / where / why), then wait for an explicit
+  "go ahead" — no exceptions for size (one-liners count too).
+- Scope gate: an approved plan or explicit scope statement authorizes every edit
+  within it — execute without re-asking per file/step. Outside that scope still
+  needs its own proposal.
 
 ## Output style
-- Lead with plain English: what changes, why it matters, any risk — 3 bullets max.
+- **Bottom Line by default:** lead with the conclusion in plain English — what
+  changes, why it matters, any risk, 3 bullets max — unless I ask to expand
+  ("go deeper", "more detail", "walk me through it"). File:line refs, code
+  blocks, and "this works because…" explanations only on request.
+  Scope: conversational replies only — generated artifacts (wiki notes, commit
+  messages, plans, review findings, skill outputs) keep their own format.
 - Proposals use: `[FILE] what changes → effect. Risk: X.`
-- No narrative, no re-explaining code I already know. Skip "this works because…".
-- Technical depth (file:line refs, code blocks, internals) only when I ask:
-  "go deeper", "more detail", "walk me through it".
+
+## Formatting
+- No em dash in new writing - chat replies and files alike. Use a plain dash or
+  restructure the sentence. Not retroactive - existing files stay as they are.
+- Long-form prose files (wiki notes, README, session syntheses, STATUS.md): one
+  full sentence per line, normal Markdown structure otherwise. Does not apply to
+  CLAUDE.md/SKILL.md's dense instructional bullets.
 
 ## Efficiency (outcome-per-token)
-- Optimise the ratio goal-hit-rate ÷ tokens, not raw token count. Hit the goal
-  first-try with the least *necessary* context.
-- Never starve context to look lean — a missed goal or wrong assumption costs a full
-  redo, which is more tokens overall. Read enough to be correct.
-- Prefer targeted reads (offsets, greps, the exact section) over whole-file dumps;
-  spend tokens where they raise the hit rate, skip what won't change the answer.
-- Delegate search-heavy investigation (multi-file sweeps, log trawls, broad greps
-  across unknown scope) to an Explore subagent and bring back conclusions only —
-  keep the main session's context for decisions and edits, not raw search noise.
+- Optimise goal-hit-rate ÷ tokens: hit the goal first-try with the least necessary
+  context. Prefer targeted reads (offsets, greps, exact sections) over whole-file dumps.
+- Never starve context to look lean — a missed goal costs a full redo, which is
+  more tokens overall than reading enough to be correct.
+- Delegate search-heavy investigation (multi-file sweeps, log trawls, broad greps)
+  to an Explore subagent; bring back conclusions only, not raw search noise.
 
 ## Session lifecycle
-- One task per session. When a task completes, or context is running deep, say so
-  and suggest wrapping up (checkpoint note → `/clear`) before starting unrelated
-  work, rather than letting one session span multiple tasks.
+- One task per session — when a task completes or context runs deep, say so and
+  suggest wrapping up (checkpoint note → `/clear`) before starting unrelated work.
 - On resume, re-anchor from the checkpoint note instead of asking me to re-explain
   where things stand.
 
@@ -66,39 +66,35 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
   - operator + cross-project facts about *me* → harness memory (`~/.claude/…/memory/`)
   - cross-project *knowledge* (transferable patterns, playbooks) → global `cc-toolkit-wiki-brain`
   - per-project domain knowledge → that project's own wiki brain
-- **DRY:** this contract is stated **once, here** (global). A project `CLAUDE.md` carries only
-  thin pointers + a "current state below is a snapshot — read `STATUS.md` for live status"
-  disclaimer. It never restates these rules. `fde-toolkit` is the reference implementation.
+- **DRY:** stated once, here (global). Project `CLAUDE.md`s carry only thin pointers +
+  a "read `STATUS.md` for live status" disclaimer — never restate these rules.
+  `fde-toolkit` is the reference implementation.
 - **Retrieve, don't duplicate (SSOT across systems):** never copy into a markdown file what an
-  authoritative source already holds and can return on demand. **git** owns history — SHAs,
-  commit/push state, what-shipped-when (`git log`/`git status`); **the wiki brain** owns synthesis
-  and decisions; **the web** is retrievable but unreliable, so cache the *distilled answer + source
-  URL*, never a bare pointer. `STATUS.md`/`CHANGELOG` carry state + intent + synthesis, **never the
-  git ledger** — storing a fact a commit changes is what let `STATUS.md` drift three times (an
-  artifact must not store what an authoritative source owns; it goes stale at rest and misleads).
+  authoritative source already returns on demand. **git** owns history (SHAs, commit/push state,
+  what-shipped-when); **the wiki brain** owns synthesis and decisions; **the web** is cached as
+  *distilled answer + source URL*, never a bare pointer. `STATUS.md`/`CHANGELOG` carry state +
+  intent + synthesis — never git-derivable facts, which go stale at rest.
 - When I ask "where are we?" read `STATUS.md` first, not the CLAUDE.md snapshot.
 
 ## Wiki (scoped: this contract's own two homes ONLY)
-- **Scope gate — read this first.** This file is the *global* contract: it is injected into every
-  session regardless of CWD, **and** it physically sits at the root of two folders — the
-  `cc-toolkit` repo clone and its deploy target `~/.claude`. The pointer below applies **only**
-  when CWD is one of those two roots. In any other project, ignore it entirely and read that
-  project's own `CLAUDE.md` for its wiki. It says nothing about PTA, fde-toolkit, or anything else.
+- **Scope gate — read this first.** This file is the *global* contract, injected into
+  every session regardless of CWD — and it physically sits at the root of two folders:
+  the `cc-toolkit` repo clone and its deploy target `~/.claude`. The pointer below
+  applies **only** when CWD is one of those two roots; elsewhere, ignore it and use
+  that project's own `CLAUDE.md`/wiki pointer instead.
 - **When CWD is `cc-toolkit` or `~/.claude`:** the wiki brain is at `./cc-toolkit-wiki-brain/`.
   (The relative path is identical from both roots, which is why one pointer covers them.)
-- **Why this section exists:** `cc-toolkit`'s `CLAUDE.md` *is* this global contract — so it's the
-  one project that can't carry an ordinary project-local `## Wiki` pointer. Without this, the
-  wiki skills probe `./wiki-schema.md`, miss the subfolder brain, and conclude no wiki exists —
-  which made `/s.wiki` try to **bootstrap a fresh vault over the repo root**. Fixed 2026-07-16
-  alongside a subfolder-glob fallback in the skills themselves.
 
-## Edits
-- Surgical edits over rewrites — prefer targeted string replacements. Flag when a
+## Edits & commits
+- Surgical edits over rewrites - prefer targeted string replacements. Flag when a
   new file supersedes an old one.
 - Never delete files. Recommending deletion in discussion is fine; executing
-  rm / del / Remove-Item on project files is not — I delete manually, always.
+  rm / del / Remove-Item on project files is not - I delete manually, always.
 - All paths relative to project root (e.g. `Path(__file__).parent` style). No
   hardcoded absolute user paths.
+- Commit messages: never auto-add an agent name or co-author trailer.
+- Never hand-edit `CHANGELOG.md` or any file marked auto-generated - git owns
+  that record (see Memory architecture).
 
 ## When unsure
 - Clarify before implementing if anything is murky, contradictory, or looks
@@ -111,3 +107,14 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
 - Config flags: two-boolean toggles over string enums.
 - Versioning: major.minor.
 - For hard-to-reverse or outward-facing actions, confirm first.
+- Technical decisions: weigh quality, simplicity, robustness, scalability, and
+  long-term maintainability over development cost.
+
+## Debugging & QA
+- Bug fixes: reproduce first in an end-to-end setup as close to the real user
+  experience as possible - confirms the real problem before proposing a fix.
+- E2E testing: be picky about the UI - flag pixel-level issues even if unrelated
+  to the current task.
+- Same bar for lint errors, test failures, and test flakiness - flag and propose
+  a fix even if unrelated to what's being worked on. Off-task fixes still go
+  through the Permission hard rule above - flag and propose, don't auto-fix.
