@@ -5,6 +5,7 @@ Last updated: 2026-08-09.
 
 ## Concepts
 
+- [[concepts/independent-diagnostic-field]] — when two versions of a computed record disagree, aggregate agreement rates hide the answer. Find a field independent of what you changed, and read the **direction** of its disagreements: near-unanimous one-way means one record is systematically incomplete, not that the calculation is wrong
 - [[concepts/fifo-vs-vwap-cost-basis]] — realized (FIFO) vs floating (VWAP) attribution, and unifying on FIFO-remainder
 - [[concepts/convert-at-edge-display-lens]] — present values in a chosen unit without mutating state
 - [[concepts/cost-layer-as-derived-view]] — layer commissions/fees as a derived view; never mutate gross
@@ -19,6 +20,7 @@ Last updated: 2026-08-09.
 
 Client-agnostic lessons and checklists — see [[playbooks/README|playbooks/]] for the zone's charter.
 
+- [[playbooks/build-then-swap-for-write-once-state]] — a long job writing incrementally into a write-once store leaves partial state on interruption that **blocks its own retry**. Build into a scratch file, swap atomically on success; idempotence comes free
 - [[playbooks/cc-toolkit-deploy-lifecycle]] — the toolkit's own runbook: spin up → work → grow the brain → clean exit (with flowchart)
 - [[playbooks/prove-empty-diff-before-consolidating]] — before merging diverged duplicate code, prove the observable diff is empty: trace upstream (can the divergent input occur?) + downstream (does a shared formatter already normalize it?) before consolidating
 - [[playbooks/behaviour-preserving-refactor-workflow]] — tiered, equivalence-verified loop for refactoring a live system without changing observable behaviour: recon the live counterpart, re-verify stale audits, per-item verify+commit, human gate for what no harness covers
