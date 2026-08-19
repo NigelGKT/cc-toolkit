@@ -5,14 +5,24 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-08-04.
+> Last updated: 2026-08-19.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: v1.27.0 — read/write permission split via `PreToolUse` classifier hook.**
+- **Latest: two lessons promoted to the global brain** (docs-only — no version bump; nothing in the
+  toolkit's behaviour changed).
+  - **`concepts/independent-diagnostic-field`** — comparing two versions of a computed record,
+    aggregate agreement rates cannot separate "new calculation wrong" from "old record incomplete".
+    Pick a field independent of whatever changed and read the **direction** of its disagreements;
+    a near-unanimous direction is the strongest signal available, and an aggregate percentage
+    destroys it.
+  - **`playbooks/build-then-swap-for-write-once-state`** — a long job writing incrementally into a
+    write-once store leaves partial state on interruption that **blocks its own retry**. Build into
+    a scratch file, swap atomically on success; idempotence comes free.
+- **Prior: v1.27.0 — read/write permission split via `PreToolUse` classifier hook.**
   - **`hooks/read-classifier.js`** (new) — `PreToolUse` fallback for `Bash`+`PowerShell`: splits
     compound commands on shell separators, auto-allows only if every token is a recognized
     read-only verb (git/npm/pip subcommand-scoped), treats a redirect to a real path as a write
@@ -32,6 +42,9 @@
 
 ## Next step
 
+- **Watch whether the new concept's caveat survives use** — it claims a one-directional finding
+  establishes the *shape* of a discrepancy but never an individual case. If a future comparison has
+  direction mislead, the page needs a worked counter-example rather than a caveat sentence.
 - **Watch `read-classifier.js`'s false-fallthrough rate** — the verb whitelist is deliberately
   narrow; if legitimate reads keep landing on `ask`, extend `READ_VERBS`/`SCOPED_SUBCOMMANDS`
   rather than widening the write-signal denylist (keeps default-on-doubt at `ask`).

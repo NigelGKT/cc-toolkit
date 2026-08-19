@@ -47,6 +47,7 @@ How the toolkit has failed — open questions with evidence attached, **not** se
 
 ## Syntheses
 
+- [[syntheses/2026-08-19-session-promote-diagnostic-field-and-build-then-swap]] — 2026-08-19 — Two lessons promoted from a historic PNL reconciliation build: **[[concepts/independent-diagnostic-field]]** (aggregate agreement rates can't separate "new calc wrong" from "old record incomplete" — pick a field independent of what you changed and read the *direction*; 138-to-2 one-way inverted the conclusion) and **[[playbooks/build-then-swap-for-write-once-state]]** (a long job writing incrementally into a write-once store leaves partial state that blocks its own retry — build into scratch, swap atomically)
 - [[syntheses/2026-07-10-session-plugin-harvest]] — plugin harvest + hydrate for cc-toolkit (v1.8.0)
 - [[syntheses/2026-07-15-session-harvest-systematization]] — file harvest (-Harvest) + direction-aware audit + drift-check hook + settings.json semantic compare (v1.12.0–v1.13.0)
 - [[syntheses/2026-07-15-session-three-tier-memory-architecture]] — three-tier memory convention (CLAUDE.md/STATUS.md/wiki brain) adopted by cc-toolkit itself (v1.14.0) — *backfilled 2026-07-19*
