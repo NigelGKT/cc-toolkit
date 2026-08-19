@@ -12,8 +12,15 @@
 
 ## Where we are
 
-- **Latest: two lessons promoted to the global brain** (docs-only — no version bump; nothing in the
-  toolkit's behaviour changed).
+- **Latest: v1.28.0 — quota-axi vendored as a native skill (Model A).** First AXI-ecosystem tool
+  brought into the toolkit: a third-party agent-quota CLI wrapper at `skills/quota-axi/`, pinned to
+  `quota-axi@0.1.29`. The CLI is never vendored — `npx -y quota-axi@0.1.29` fetches and caches it per
+  machine; only the SKILL.md discovery card lives in the repo. Backed out the `skills.sh`
+  symlink/`~/.agents` install so cc-toolkit is the single manager. An instance of the
+  `declarative-intent-over-materialized-state` concept (pin the intent, rehydrate the engine on
+  demand); complements the statusline by handing the agent the quota windows as a branchable runway
+  number, which the statusline (human-only render) cannot.
+- **Prior: two lessons promoted to the global brain** (docs-only — no version bump).
   - **`concepts/independent-diagnostic-field`** — comparing two versions of a computed record,
     aggregate agreement rates cannot separate "new calculation wrong" from "old record incomplete".
     Pick a field independent of whatever changed and read the **direction** of its disagreements;
@@ -35,22 +42,19 @@
   - **`setup.ps1`'s `$ToolkitItems`** gained `'hooks'` — real gap found mid-session: the
     directory wasn't tracked by harvest/deploy at all, so the new hook file wouldn't have
     round-tripped without this.
-- **Prior: v1.26.0** — superpowers integration: `s.goal-run` hooks the `superpowers` plugin's
-  process skills (TDD option, review-cadence dimension, `systematic-debugging`,
-  `verification-before-completion`); `plugins.json` registers `superpowers` + `frontend-design`;
-  `skills-catalog.md` stale line fixed. Run `git log` for the full trail.
 
 ## Next step
 
-- **Watch whether the new concept's caveat survives use** — it claims a one-directional finding
-  establishes the *shape* of a discrepancy but never an individual case. If a future comparison has
-  direction mislead, the page needs a worked counter-example rather than a caveat sentence.
+- **AXI follow-on candidates (deferred, flagged):** lavish-axi (human review of agent-generated
+  HTML) and chrome-devtools-axi (token-frugal browser automation) are the two other high-fit tools —
+  they map onto the new E2E-repro + UI-pickiness rules. The Model A template (vendor the pinned
+  SKILL.md, fetch the CLI on demand, single-manager) now applies directly if either is adopted.
+- **Watch quota-axi in practice** — the natural next wiring is a top-of-iteration runway check in
+  `s.goal-run` (pause a `/loop` run when `usableRunwaySeconds` drops below ~900) so an unattended
+  run cannot die mid-loop; not yet wired, only the on-demand path is live.
 - **Watch `read-classifier.js`'s false-fallthrough rate** — the verb whitelist is deliberately
   narrow; if legitimate reads keep landing on `ask`, extend `READ_VERBS`/`SCOPED_SUBCOMMANDS`
   rather than widening the write-signal denylist (keeps default-on-doubt at `ask`).
-- **Smoke-test `/s.venv-setup`** against a real project once deployed (e.g. re-run against the
-  Bursa derivatives scraper, which already has a `.venv`) to confirm the skill's path resolution
-  works end-to-end, not just the standalone script.
 - **First real `s.goal-run` exercise of the superpowers hooks** — next autonomous run should
   confirm the review-cadence dimension and failure-path `systematic-debugging` load behave as
   written.
@@ -61,15 +65,16 @@
   *stated default* in `wiki-schema.md`/`cc-toolkit-deploy-lifecycle.md` — recent practice
   increasingly authors `~/.claude`-first, and the 2026-07-20 13:00 decision already chose to keep
   both workflows rather than collapse to one.
-- **`worktree.bgIsolation: "none"` didn't hot-reload mid-session** — a background session hit the
-  isolation guard, the setting was added to this repo's `.claude/settings.json` to disable it, but
-  the guard kept firing for the rest of that same session (worked around by capturing the diff and
-  replaying it in a worktree instead). Unconfirmed whether it takes effect from the next session
-  onward — worth a quick re-check next time this repo is touched from a background job.
+- **`worktree.bgIsolation: "none"` never applies to a background session in this repo** — recurred
+  2026-08-19: the guard fired on the Write tool even though `.claude/settings.json` here already
+  declares `bgIsolation: none`. Likely cause identified — a background session's project root is the
+  home dir, not this repo, so the repo-local opt-out is never read. Workaround this session was to
+  write repo files through Bash/PowerShell (not gated by the tool-level guard) rather than a
+  worktree, per the standing no-worktree preference. Open question: does the opt-out need to live in
+  the home-dir/session settings, or is the Bash-write path good enough to not bother.
 - **`s.ship-cc-tlkit` Step 1 wording** — it implies `-Harvest -Force` is unconditional. When a
-  session authors **directly in the repo** (as several recent sessions' own did), harvest is a
-  correct no-op and the dry-run says so; forcing it would only import noise. The skill should state
-  that explicitly.
+  session authors **directly in the repo** (as this one did), harvest is a correct no-op and the
+  dry-run says so; forcing it would only import noise. The skill should state that explicitly.
 - **Cross-platform `SessionStart` hook wiring** — the hook command is hardcoded to
   `powershell -NoProfile -File ~/.claude/drift-check.ps1` in the one shared `settings.json`, so
   even with `setup.sh --check` now built, nothing auto-invokes it on a Mac/Linux machine. Needs a

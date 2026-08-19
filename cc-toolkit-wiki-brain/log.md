@@ -167,3 +167,9 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 - New page: [[syntheses/2026-08-19-session-promote-diagnostic-field-and-build-then-swap]]
 - Updated: [[index]] (Syntheses entry added), [[STATUS]] (Latest + Next step refreshed)
 - Scope: documentation-only pass closing out the two promotions authored earlier in the session. No harvest UP was needed — the pages were written directly into the repo per the ship-skill's model, so `setup.ps1 -Harvest` correctly reported nothing to pull. No skill, command, or CLAUDE.md contract change came out of it; both lessons are prose. The open thread worth watching is whether the concept's own caveat holds up — a one-directional finding establishes the SHAPE of a discrepancy, never an individual case — or whether the page needs a worked counter-example where direction misleads.
+
+## [2026-08-19 15:30] ingest | Session note — AXI ecosystem review + quota-axi vendored (Model A)
+- New page: [[syntheses/2026-08-19-session-axi-quota-vendored-model-a]]
+- Updated: [[index]] (Syntheses entry added, Last updated), [[STATUS]] (Latest → v1.28.0, bgIsolation thread refined, AXI follow-on candidates added)
+- New: `skills/quota-axi/` — third-party agent-quota CLI wrapper vendored as a native skill, pinned to `quota-axi@0.1.29`; CLI fetched on demand via npx, never vendored. Backed out the skills.sh symlink/`~/.agents` install so cc-toolkit is the single manager (Model A).
+- Instance of [[concepts/declarative-intent-over-materialized-state]] (pin intent, rehydrate the engine on demand). Confirmed two open threads: `bgIsolation` never applies to a bg session here (project root is the home dir, not this repo, so the repo-local opt-out is unread), and the ship Step-1 harvest-no-op when authoring directly in the repo.

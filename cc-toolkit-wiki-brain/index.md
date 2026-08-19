@@ -1,7 +1,7 @@
 # Global Brain — Index
 
 The cross-project knowledge well. Deploys to every machine via `cc-toolkit`.
-Last updated: 2026-08-09.
+Last updated: 2026-08-19.
 
 ## Concepts
 
@@ -61,3 +61,4 @@ How the toolkit has failed — open questions with evidence attached, **not** se
 - [[syntheses/2026-07-21-session-venv-setup-centralization]] — `new-pyproject.ps1` folded into cc-toolkit as `scripts/new-pyproject.ps1` + new `s.venv-setup` skill; `README.md` staleness fixed (repo-first workflow, folder tree); new `venv-setup-workflow` playbook (v1.25.0)
 - [[syntheses/2026-07-25-session-superpowers-integration]] — `s.goal-run` gains superpowers process-skill hooks (TDD option, review cadence, systematic-debugging, verification-before-completion); `superpowers` + `frontend-design` plugins registered in `plugins.json`; skills-catalog stale Part C line fixed (v1.26.0)
 - [[syntheses/2026-08-04-session-read-write-permission-hook]] — `hooks/read-classifier.js`: `PreToolUse` fallback that auto-allows compound/piped/redirected read-only Bash+PowerShell commands a static prefix rule can't match, default-on-doubt `ask`; expanded static allow-list + usage-mined `WebFetch` domain rules; `hooks/` added to `setup.ps1`'s tracked sync items (v1.27.0)
+- [[syntheses/2026-08-19-session-axi-quota-vendored-model-a]] — AXI ecosystem review; vendored quota-axi into cc-toolkit as a pinned native skill (Model A: own the discovery card, fetch the CLI on demand)
