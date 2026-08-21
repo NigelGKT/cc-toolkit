@@ -173,3 +173,9 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 - Updated: [[index]] (Syntheses entry added, Last updated), [[STATUS]] (Latest → v1.28.0, bgIsolation thread refined, AXI follow-on candidates added)
 - New: `skills/quota-axi/` — third-party agent-quota CLI wrapper vendored as a native skill, pinned to `quota-axi@0.1.29`; CLI fetched on demand via npx, never vendored. Backed out the skills.sh symlink/`~/.agents` install so cc-toolkit is the single manager (Model A).
 - Instance of [[concepts/declarative-intent-over-materialized-state]] (pin intent, rehydrate the engine on demand). Confirmed two open threads: `bgIsolation` never applies to a bg session here (project root is the home dir, not this repo, so the repo-local opt-out is unread), and the ship Step-1 harvest-no-op when authoring directly in the repo.
+
+## [2026-08-21 19:18] ingest | Session note - AXI follow-on: lavish + chrome-devtools vendored, quota-axi wired into s.goal-run
+- New page: [[syntheses/2026-08-21-session-axi-lavish-chrome-and-goalrun-runway-gate]]
+- Updated: [[index]] (Syntheses entry added, Last updated), [[STATUS]] (Latest -> v1.29.0, AXI follow-on + runway-wiring next-steps closed out)
+- New: `skills/lavish/` (`lavish-axi@0.1.54`) and `skills/chrome-devtools-axi/` (`chrome-devtools-axi@0.1.29`), both Model A; `skills/s.goal-run/SKILL.md` gained a Stage 3 runway gate + optional Stage 1 "Runway guard" dimension.
+- Third and fourth Model A applications, and the first consumer wiring of quota-axi's runway number inside the toolkit. The no-worktree/bg-isolation and ship Step-1 harvest-no-op threads both recurred.

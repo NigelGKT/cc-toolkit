@@ -5,14 +5,23 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-08-19.
+> Last updated: 2026-08-21.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: v1.28.0 — quota-axi vendored as a native skill (Model A).** First AXI-ecosystem tool
+- **Latest: v1.29.0 - two more AXI tools vendored (Model A) + quota-axi wired into `s.goal-run`.**
+  `skills/lavish/` (`lavish-axi@0.1.54`, human review of agent-generated HTML, UI-pickiness rule) and
+  `skills/chrome-devtools-axi/` (`chrome-devtools-axi@0.1.29`, token-frugal browser automation over
+  chrome-devtools-mcp, E2E-repro rule; Chrome confirmed installed) both follow the quota-axi recipe:
+  pin the CLI, vendor only the SKILL.md, back out the `skills.sh` symlink/`~/.agents` store so
+  cc-toolkit stays the single manager. Plus the first consumer wiring: `s.goal-run`'s Stage 3 now runs
+  a top-of-iteration runway gate (`quota-axi@0.1.29 --json`; pause a `/loop` run when Claude's
+  `usableRunwaySeconds` drops below 900s; fail-open on any unknown or stale read), with the threshold
+  surfaced as an optional Stage 1 "Runway guard" dimension.
+- **Prior: v1.28.0 — quota-axi vendored as a native skill (Model A).** First AXI-ecosystem tool
   brought into the toolkit: a third-party agent-quota CLI wrapper at `skills/quota-axi/`, pinned to
   `quota-axi@0.1.29`. The CLI is never vendored — `npx -y quota-axi@0.1.29` fetches and caches it per
   machine; only the SKILL.md discovery card lives in the repo. Backed out the `skills.sh`
@@ -45,13 +54,13 @@
 
 ## Next step
 
-- **AXI follow-on candidates (deferred, flagged):** lavish-axi (human review of agent-generated
-  HTML) and chrome-devtools-axi (token-frugal browser automation) are the two other high-fit tools —
-  they map onto the new E2E-repro + UI-pickiness rules. The Model A template (vendor the pinned
-  SKILL.md, fetch the CLI on demand, single-manager) now applies directly if either is adopted.
-- **Watch quota-axi in practice** — the natural next wiring is a top-of-iteration runway check in
-  `s.goal-run` (pause a `/loop` run when `usableRunwaySeconds` drops below ~900) so an unattended
-  run cannot die mid-loop; not yet wired, only the on-demand path is live.
+- **AXI follow-on shipped (v1.29.0):** both deferred tools are now native Model A skills
+  (`skills/lavish/`, `skills/chrome-devtools-axi/`), and the runway wiring landed in `s.goal-run`
+  (per-iteration gate, pause under 900s, fail-open, optional "Runway guard" interview dimension).
+  The Model A template now has three clean applications.
+- **First real exercise of the two new tools** - a live session should confirm lavish's review
+  surface and chrome-devtools' browser flow behave as their cards describe, and that the
+  `s.goal-run` runway gate actually pauses a `/loop` run at the threshold rather than only reading clean.
 - **Watch `read-classifier.js`'s false-fallthrough rate** — the verb whitelist is deliberately
   narrow; if legitimate reads keep landing on `ask`, extend `READ_VERBS`/`SCOPED_SUBCOMMANDS`
   rather than widening the write-signal denylist (keeps default-on-doubt at `ask`).

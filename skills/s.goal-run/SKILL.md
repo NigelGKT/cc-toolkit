@@ -51,6 +51,7 @@ Present what orientation + Stage 0 turned up, then ask the following dimensions 
 5. **Guardrails** — hard constraints pulled from the project's own docs (frozen contracts, forbidden operations, path conventions, deletion policies, anything the project has explicitly said not to touch). Quote them verbatim into the goal spec — don't paraphrase, and don't rely on remembering them from a docs file three files away once context starts compressing.
 6. **Durable checkpoint** — where progress gets logged as the loop runs. Default to the existing convention found during orientation; only propose a new file if nothing fits.
 7. **Review cadence** (only offer if the superpowers plugin is installed) — whether to dispatch a reviewer subagent via `superpowers:requesting-code-review`: none (recommended default — lowest token cost), close-out only (one review of the full run diff in Stage 4), or per-item (review each commit as it lands — highest cost, reserve for high-risk tiers).
+8. **Runway guard** (quota-axi) - the minimum Claude runway below which the Stage 3 loop pauses before starting a new item rather than dying mid-item. Default **900s (15 min)**; offer to raise it for longer per-item work, or disable it entirely. Backed by the `quota-axi` skill; if quota-axi cannot read a runway the gate fails open and the loop runs unguarded.
 
 **Do not proceed past this stage without the user's answers.** This is the skill's one approval gate. Once through it, don't stop to re-ask about anything already in scope — that defeats the point of an autonomous run.
 
@@ -69,6 +70,8 @@ Before executing anything:
 ## Stage 3 — Execution loop
 
 For each item in scope, in order:
+
+**0. Runway gate (quota-axi), checked before starting each new item.** Run `npx -y quota-axi@0.1.29 --json` and read Claude's effective runway (`quotaSemantics.effectiveAvailability[]` for the Claude scope, field `runway`): the finite `usableRunwaySeconds` under a `projected_exhaustion` runway. If it is below the runway threshold, default **900s (15 min)** and tunable (honour Stage 1's runway-guard answer when set), do **not** start another item: append the checkpoint for work already landed, report `paused: <15min runway, resume after reset at <resetsAt>` (the binding window's `resetsAt`), and stop the loop cleanly. **Fail open:** if the reading is unknown, stale, or absent (runway `through_reset`/`unknown`, or no finite `usableRunwaySeconds` projected), proceed normally and never block the loop on a bad or missing quota read. This gate only decides *whether to continue*; it never merges, pushes, or deletes, and the hard boundaries below still apply. Depends on the `quota-axi` skill.
 
 1. **Locate** — find the current code/location for real. If the plan is stale (per the orientation check), re-verify against current line numbers/names rather than trusting old references blindly.
 2. **Implement** — the surgical change the item scopes, nothing beyond it.
