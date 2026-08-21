@@ -44,8 +44,14 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
   context. Prefer targeted reads (offsets, greps, exact sections) over whole-file dumps.
 - Never starve context to look lean — a missed goal costs a full redo, which is
   more tokens overall than reading enough to be correct.
-- Delegate search-heavy investigation (multi-file sweeps, log trawls, broad greps)
-  to an Explore subagent; bring back conclusions only, not raw search noise.
+- Delegate the gather, keep the conclusion. Any investigation spanning 3+ external sources (web
+  pages, or files read only to orient rather than to edit) goes to an Explore or general-purpose
+  subagent that returns findings only, not the raw trail. Fewer than 3, or late in a session about
+  to wrap, read inline. The main thread re-reads itself every turn, so raw research left in it
+  re-charges all session; a subagent pays that cost once, in its own context.
+- Route out loud before researching. State the call in one line first ("N sources, spinning up a
+  subagent" or "2 files, inline") so it is visible and correctable before the reads land in context.
+  A missing line while reads pile up is the cue to stop and delegate.
 
 ## Session lifecycle
 - One task per session — when a task completes or context runs deep, say so and
