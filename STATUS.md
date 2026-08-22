@@ -5,14 +5,22 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-08-21.
+> Last updated: 2026-08-22.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: v1.29.0 - two more AXI tools vendored (Model A) + quota-axi wired into `s.goal-run`.**
+- **Latest: v1.30.0 - running-processes contract tiered so the browser AXI tools are actually usable.**
+  Rewrote CLAUDE.md's "Running processes" section from a blanket ban into Tier 1 (headless/untracked or
+  lock-holding processes stay hard-forbidden - the 2026-08-06 incident) plus Tier 2 (a persistent
+  process is allowed only when owned, stoppable, non-contending, verified, and bounded). Added a
+  one-line "Process ownership" note to the `lavish` and `chrome-devtools-axi` cards restating the
+  default: the user holds the persistent browser/server in their own terminal, a harness-tracked job
+  is the autonomous exception, never a detached spawn. Unblocks the v1.29.0 tools without reopening
+  the headless-orphan failure mode.
+- **Prior: v1.29.0 - two more AXI tools vendored (Model A) + quota-axi wired into `s.goal-run`.**
   `skills/lavish/` (`lavish-axi@0.1.54`, human review of agent-generated HTML, UI-pickiness rule) and
   `skills/chrome-devtools-axi/` (`chrome-devtools-axi@0.1.29`, token-frugal browser automation over
   chrome-devtools-mcp, E2E-repro rule; Chrome confirmed installed) both follow the quota-axi recipe:

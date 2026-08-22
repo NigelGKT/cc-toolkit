@@ -1,7 +1,7 @@
 # Global Brain — Index
 
 The cross-project knowledge well. Deploys to every machine via `cc-toolkit`.
-Last updated: 2026-08-21.
+Last updated: 2026-08-22.
 
 ## Concepts
 
@@ -47,6 +47,7 @@ How the toolkit has failed — open questions with evidence attached, **not** se
 
 ## Syntheses
 
+- [[syntheses/2026-08-22-session-running-processes-tiered-rule]] - 2026-08-22 - Refactored the global "Running processes" contract from a blanket ban into Tier 1 (headless/untracked/lock-holding stays forbidden - the 2026-08-06 incident) + Tier 2 (persistent OK when owned, stoppable, non-contending, verified, bounded); added "Process ownership" notes to the `lavish` and `chrome-devtools-axi` cards. Unblocks the v1.29.0 browser tools (v1.30.0)
 - [[syntheses/2026-08-21-session-axi-lavish-chrome-and-goalrun-runway-gate]] - 2026-08-21 - Two more AXI tools vendored via Model A (`lavish` @0.1.54 for agent-HTML review, `chrome-devtools-axi` @0.1.29 for browser automation) and quota-axi wired into `s.goal-run` as a top-of-iteration runway gate (pause a `/loop` under 900s, fail-open) with an optional Stage 1 "Runway guard" dimension (v1.29.0)
 - [[syntheses/2026-08-19-session-promote-diagnostic-field-and-build-then-swap]] — 2026-08-19 — Two lessons promoted from a historic PNL reconciliation build: **[[concepts/independent-diagnostic-field]]** (aggregate agreement rates can't separate "new calc wrong" from "old record incomplete" — pick a field independent of what you changed and read the *direction*; 138-to-2 one-way inverted the conclusion) and **[[playbooks/build-then-swap-for-write-once-state]]** (a long job writing incrementally into a write-once store leaves partial state that blocks its own retry — build into scratch, swap atomically)
 - [[syntheses/2026-07-10-session-plugin-harvest]] — plugin harvest + hydrate for cc-toolkit (v1.8.0)

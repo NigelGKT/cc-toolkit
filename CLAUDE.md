@@ -102,26 +102,48 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
 - Never hand-edit `CHANGELOG.md` or any file marked auto-generated - git owns
   that record (see Memory architecture).
 
-## Running processes (hard rule)
-- **Never launch a long-lived process from a tool call** — an app, server, engine,
-  watcher, or anything whose normal state is "still running". This includes
-  backgrounded runs. Ask me to start it in my own visible terminal and tell you
-  when it's up; then verify read-only (process list, port owners, an HTTP probe).
-- **Why:** a process started from a tool call is *headless* — it has no console
-  window, so I can neither see it nor Ctrl+C it, and it outlives the turn. On
-  2026-08-06 one such engine ran unnoticed for ~6 hours: it held its ports, kept
-  writing to shared state, and its child feed process held a data file locked,
+## Running processes (tiered rule)
+- **Scope.** Short-lived commands that exit on their own (builds, tests, scripts,
+  one-shot CLIs) are always fine. This rule governs only processes whose normal
+  state is "still running" - an app, server, engine, watcher, browser session,
+  review server, long-poll.
+- **Tier 1 - hard-forbidden (this is the 2026-08-06 incident).** Never start a
+  persistent process that is headless AND untracked: anything spawned via `nohup`,
+  shell `&`, `disown`, a redirected fire-and-forget, or a detached terminal with
+  no visible owner. Never start one that holds a shared lock (a data file, a
+  single-writer store). No exception, ever - this class is what caused the outage.
+- **Tier 2 - allowed only when ALL of these hold.** A persistent process is
+  acceptable if it is:
+  - **Owned** - runs either in *your* visible terminal (you start it, tell me when
+    it's up) or as a harness-tracked background job that shows in the job list, is
+    killable, and notifies on exit. Never a detached orphan.
+  - **Stoppable** - I state the exact stop command *before* starting it (e.g.
+    `lavish-axi stop`, close-your-terminal, harness job-cancel).
+  - **Non-contending** - no shared file locks; a known dedicated port.
+  - **Verified** - after start I probe read-only that it's up (process list, port
+    owner, HTTP probe) and say so, and I report when it goes down.
+  - **Bounded** - it self-terminates when idle, and I never silently end a turn
+    leaving one *I* started running. The single sanctioned cross-turn exception is
+    a harness-tracked job explicitly meant to persist (e.g. lavish's review poll
+    waiting on your feedback) - visible and killable, never headless.
+- **Ownership default.** When a task needs a persistent browser/server (lavish's
+  review surface, a chrome-devtools session), default to *you* owning it in your
+  terminal - you're already in the loop for those tools, so it costs nothing and
+  carries zero agent-orphan risk. Reserve the harness-tracked background job for
+  the autonomous case (e.g. an unattended `s.goal-run`), and only with the stop
+  command known. Agent-owned foreground, torn down the same turn, is for genuinely
+  one-shot commands only.
+- **Why the ban exists.** A process started headless from a tool call has no
+  console window, so I can neither see it nor Ctrl+C it, and it outlives the turn.
+  On 2026-08-06 one such engine ran unnoticed for ~6 hours: it held its ports,
+  kept writing to shared state, and its child feed process held a data file locked,
   breaking every retry of an unrelated job with `[WinError 32]` for three hours.
-  Nothing in the UI hinted the cause.
-- Short-lived commands that exit on their own (builds, tests, scripts, one-shot
-  CLIs) are fine — the rule is about processes that *don't* terminate.
-- If you ever do start something long-lived, kill it before ending the turn.
-  Leaving it up "so I can use it next" is never the helpful choice.
-- Forensic tell for a suspected headless process: its ancestry walks up to a
-  shell-snapshot script rather than a terminal. Confirm the command line, then
-  kill the whole tree — and check for orphaned child processes afterwards, since
-  they outlive the parent and are usually what holds the locks.
-
+  Nothing in the UI hinted the cause. Tier 2's invariants exist to make every one
+  of those failure modes impossible: visible, killable, lock-free, bounded.
+- **Forensic tell + cleanup.** For a suspected rogue headless process: its
+  ancestry walks up to a shell-snapshot script rather than a terminal. Confirm the
+  command line, then kill the whole tree - and check for orphaned child processes
+  afterwards, since they outlive the parent and are usually what holds the locks.
 ## When unsure
 - Clarify before implementing if anything is murky, contradictory, or looks
   redundant given existing code.

@@ -15,6 +15,8 @@ metadata:
      Pinned to lavish-axi@0.1.54 in the invocations below. The CLI is never vendored; npx fetches and
      caches it per machine. To update: bump the pinned version below, then re-sync via toolkit deploy. -->
 
+> **Process ownership (cc-toolkit local, per operating contract):** lavish runs a persistent review server + browser and a long-poll. Default to the user launching and holding it in their own visible terminal; background the poll only through a harness-tracked job with the stop command (`npx -y lavish-axi@0.1.54 stop`) known first. Never detach it via `nohup`/`&`/`disown`.
+
 Lavish Editor helps agents turn rich HTML artifacts into collaborative human review surfaces. Whenever you are about to give user a complex response that will be easier to understand via a rich / interactive page, consider using Lavish Editor. First generate an interactive HTML artifact according to user request, then run `npx -y lavish-axi@0.1.54 <html-file>` so the user can visually review it, annotate elements or selected text, queue prompts, and send feedback back through `npx -y lavish-axi@0.1.54 poll`.
 
 You do not need lavish-axi installed globally - invoke it with `npx -y lavish-axi@0.1.54 <html-file>`.

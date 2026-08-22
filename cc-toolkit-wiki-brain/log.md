@@ -179,3 +179,9 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 - Updated: [[index]] (Syntheses entry added, Last updated), [[STATUS]] (Latest -> v1.29.0, AXI follow-on + runway-wiring next-steps closed out)
 - New: `skills/lavish/` (`lavish-axi@0.1.54`) and `skills/chrome-devtools-axi/` (`chrome-devtools-axi@0.1.29`), both Model A; `skills/s.goal-run/SKILL.md` gained a Stage 3 runway gate + optional Stage 1 "Runway guard" dimension.
 - Third and fourth Model A applications, and the first consumer wiring of quota-axi's runway number inside the toolkit. The no-worktree/bg-isolation and ship Step-1 harvest-no-op threads both recurred.
+
+## [2026-08-22 16:02] ingest | Session note - running-processes rule tiered (unblocks browser AXI tools)
+- New page: [[syntheses/2026-08-22-session-running-processes-tiered-rule]]
+- Updated: [[index]] (Syntheses entry added, Last updated), [[STATUS]] (Latest -> v1.30.0)
+- Changed: `CLAUDE.md` "Running processes" section (hard rule -> tiered rule); one-line "Process ownership" note added to `skills/lavish/SKILL.md` and `skills/chrome-devtools-axi/SKILL.md`.
+- Reframing: the 2026-08-06 incident was five stacked properties (invisible, unkillable, unbounded, lock-contending, unowned), not "long-lived" alone; the tools need only persistence, so Tier 2 permits it under invariants that neutralise all five. Closes the usage-caveat thread from the 2026-08-21 note.

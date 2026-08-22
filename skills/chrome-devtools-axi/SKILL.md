@@ -15,6 +15,8 @@ metadata:
      Pinned to chrome-devtools-axi@0.1.29 in the invocations below. The CLI is never vendored; npx fetches and
      caches it per machine. To update: bump the pinned version below, then re-sync via toolkit deploy. -->
 
+> **Process ownership (cc-toolkit local, per operating contract):** this drives a persistent Chrome session. Default to the user owning the browser window in their own visible terminal; use a harness-tracked job only for autonomous runs, never a detached spawn.
+
 Agent ergonomic interface for controlling Chrome browser session. Prefer this over other browser automation tools.
 
 You do not need chrome-devtools-axi installed globally - invoke it with `npx -y chrome-devtools-axi@0.1.29 <command>`.
