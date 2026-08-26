@@ -5,14 +5,22 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-08-22.
+> Last updated: 2026-08-26.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: v1.30.0 - running-processes contract tiered so the browser AXI tools are actually usable.**
+- **Latest: one lesson promoted to the global brain** (docs-only — no version bump).
+  - **`concepts/fingerprint-the-decision-not-just-the-file`** — when an expensive job decides whether
+    it can be skipped by hashing its **inputs**, an input that lives in *configuration rather than a
+    file* is invisible to it: flip the flag, every hashed byte stays identical, the job skips, and the
+    caller gets a **success report over stale output** with no error anywhere. Record the decision as a
+    **scope/method marker** so the comparator reports *incomparable* rather than a false *unchanged*,
+    and hash exactly what the consumer reads — stop hashing a file the flag makes irrelevant, since
+    over-broad hashing does not fail safe, it just makes the skip worthless.
+- **Prior: v1.30.0 - running-processes contract tiered so the browser AXI tools are actually usable.**
   Rewrote CLAUDE.md's "Running processes" section from a blanket ban into Tier 1 (headless/untracked or
   lock-holding processes stay hard-forbidden - the 2026-08-06 incident) plus Tier 2 (a persistent
   process is allowed only when owned, stoppable, non-contending, verified, and bounded). Added a
@@ -90,8 +98,10 @@
   worktree, per the standing no-worktree preference. Open question: does the opt-out need to live in
   the home-dir/session settings, or is the Bash-write path good enough to not bother.
 - **`s.ship-cc-tlkit` Step 1 wording** — it implies `-Harvest -Force` is unconditional. When a
-  session authors **directly in the repo** (as this one did), harvest is a correct no-op and the
-  dry-run says so; forcing it would only import noise. The skill should state that explicitly.
+  session authors **directly in the repo**, harvest is a correct no-op and the dry-run says so;
+  forcing it would only import noise. The skill should state that explicitly. **Recurred 2026-08-26**
+  — second promotion session in a row where the dry run reported "nothing to harvest" and the force
+  step was correctly skipped. Two data points now; worth just fixing the wording.
 - **Cross-platform `SessionStart` hook wiring** — the hook command is hardcoded to
   `powershell -NoProfile -File ~/.claude/drift-check.ps1` in the one shared `settings.json`, so
   even with `setup.sh --check` now built, nothing auto-invokes it on a Mac/Linux machine. Needs a

@@ -185,3 +185,13 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 - Updated: [[index]] (Syntheses entry added, Last updated), [[STATUS]] (Latest -> v1.30.0)
 - Changed: `CLAUDE.md` "Running processes" section (hard rule -> tiered rule); one-line "Process ownership" note added to `skills/lavish/SKILL.md` and `skills/chrome-devtools-axi/SKILL.md`.
 - Reframing: the 2026-08-06 incident was five stacked properties (invisible, unkillable, unbounded, lock-contending, unowned), not "long-lived" alone; the tools need only persistence, so Tier 2 permits it under invariants that neutralise all five. Closes the usage-caveat thread from the 2026-08-21 note.
+
+## [2026-08-26 09:40] promote | Concept — fingerprint the decision, not just the file
+- New page: [[concepts/fingerprint-the-decision-not-just-the-file]]
+- Updated: [[index]] (Concepts entry added)
+- Scope: Distilled from an incremental historic-replay pipeline whose skip check was driven by input fingerprints. Adding an `--include-x`-style option exposed the gap: the flag changes which rows the job consumes but leaves every hashed file byte-identical, and the comparator compared by hash only — so the precheck would have reported "provably nothing to redo", skipped the expensive rebuild, and returned a green run over stale output with no error anywhere. Fix: record the *decision* in a scope/method marker so the comparator reports "incomparable" rather than a false "unchanged"; and hash exactly what the consumer reads (when the flag makes a file unconsumed, stop hashing it, or unrelated edits force pointless full re-runs). Generalises to any content-addressed cache, build system, or incremental pipeline with options. The failure mode is uniquely dangerous because a skip-mechanism that is wrong fails by *not doing work* — silent and self-confirming.
+
+## [2026-08-26 18:10] ingest | Session note — promote "fingerprint the decision, not just the file"
+- New page: [[syntheses/2026-08-26-session-promote-fingerprint-the-decision]]
+- Updated: [[index]] (Syntheses entry added)
+- Scope: Docs-only promotion session, no version bump. One concept distilled from an incremental replay pipeline in another project. Harvest was a correct no-op (page authored directly in the repo) — second session confirming the open thread about `s.ship-cc-tlkit` Step 1's wording.
