@@ -5,14 +5,24 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-08-26.
+> Last updated: 2026-09-03.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: one lesson promoted to the global brain** (docs-only — no version bump).
+- **Latest: `chrome-devtools-axi` repaired — pin `0.1.29` → `0.1.33`** (tooling fix — no version bump).
+  The tool was **fully broken**: every page-scoped command failed with
+  `Invalid arguments ... Required at pageId`. The root cause is the part worth carrying — **a pin on
+  the wrapper is not a pin on the behaviour.** `chrome-devtools-axi` is pinned, but it spawns
+  `chrome-devtools-mcp@latest`; that dependency went `0.x → 1.x` and made `pageId` required, so the
+  pinned façade kept reporting the same version while the behaviour beneath it changed. Bump verified
+  against the previously-failing commands before shipping, and the symptom signature is recorded on
+  the skill card (`open` reports a URL while `pages` shows `about:blank` / `selected:false`).
+  ⚠ **Open:** whether `0.1.33` still spawns `@latest` — if it does this is a reset, not a cure, and
+  the durable fix is pinning the inner dependency via `CHROME_DEVTOOLS_AXI_MCP_PATH`.
+- **Prior: one lesson promoted to the global brain** (docs-only — no version bump).
   - **`concepts/fingerprint-the-decision-not-just-the-file`** — when an expensive job decides whether
     it can be skipped by hashing its **inputs**, an input that lives in *configuration rather than a
     file* is invisible to it: flip the flag, every hashed byte stays identical, the job skips, and the

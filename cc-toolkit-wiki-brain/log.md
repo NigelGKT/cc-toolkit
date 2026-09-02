@@ -195,3 +195,8 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 - New page: [[syntheses/2026-08-26-session-promote-fingerprint-the-decision]]
 - Updated: [[index]] (Syntheses entry added)
 - Scope: Docs-only promotion session, no version bump. One concept distilled from an incremental replay pipeline in another project. Harvest was a correct no-op (page authored directly in the repo) — second session confirming the open thread about `s.ship-cc-tlkit` Step 1's wording.
+
+## [2026-09-03 01:05] ingest | Session note — chrome-devtools-axi pin repair (0.1.29 -> 0.1.33)
+- New page: [[syntheses/2026-09-03-session-chrome-devtools-axi-pin-repair]]
+- Updated: [[index]] (Syntheses entry added)
+- Scope: Bug-fix session. A pinned wrapper spawning an unpinned `@latest` dependency broke when that dependency went 0.x -> 1.x and made `pageId` required. Pin bumped and verified against the failing commands; root cause + symptom signature recorded on the skill card. Concept promotion considered and declined this session — revisit if a second vendored tool hits the same class of break.

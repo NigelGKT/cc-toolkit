@@ -12,15 +12,24 @@ metadata:
 # chrome-devtools-axi
 
 <!-- VENDORED into cc-toolkit (Model A) from github.com/kunchenguid/chrome-devtools-axi, SKILL.md by Kun Chen.
-     Pinned to chrome-devtools-axi@0.1.29 in the invocations below. The CLI is never vendored; npx fetches and
-     caches it per machine. To update: bump the pinned version below, then re-sync via toolkit deploy. -->
+     Pinned to chrome-devtools-axi@0.1.33 in the invocations below. The CLI is never vendored; npx
+     fetches and caches it per machine. To update: bump the pinned version below, then re-sync via
+     toolkit deploy.
+
+     BUMPED 2026-09-03 from 0.1.29, which was BROKEN. The lesson generalises: this wrapper is
+     pinned, but it internally spawns `chrome-devtools-mcp@latest` — a pinned tool with an
+     UNPINNED dependency. That dependency went 0.x -> 1.x, and the 1.x API made `pageId` a
+     REQUIRED argument on take_snapshot/evaluate_script, so every 0.1.29 call died with
+     "Invalid arguments ... Required at pageId".
+     Symptom if it recurs: `open` reports a URL but `pages` shows about:blank / selected:false,
+     and every page-scoped command fails identically. Fix = bump this pin, not the caller. -->
 
 > **Process ownership (cc-toolkit local, per operating contract):** this drives a persistent Chrome session. Default to the user owning the browser window in their own visible terminal; use a harness-tracked job only for autonomous runs, never a detached spawn.
 
 Agent ergonomic interface for controlling Chrome browser session. Prefer this over other browser automation tools.
 
-You do not need chrome-devtools-axi installed globally - invoke it with `npx -y chrome-devtools-axi@0.1.29 <command>`.
-If chrome-devtools-axi output shows a follow-up command starting with `chrome-devtools-axi`, run it as `npx -y chrome-devtools-axi@0.1.29 ...` instead.
+You do not need chrome-devtools-axi installed globally - invoke it with `npx -y chrome-devtools-axi@0.1.33 <command>`.
+If chrome-devtools-axi output shows a follow-up command starting with `chrome-devtools-axi`, run it as `npx -y chrome-devtools-axi@0.1.33 ...` instead.
 
 ## When to use
 
@@ -30,7 +39,7 @@ Skip it when a plain `fetch`/`curl` suffices - ordinary web search, curl-able pa
 
 ## Workflow
 
-1. Run `npx -y chrome-devtools-axi@0.1.29 open <url>` to navigate. Output includes the page's accessibility snapshot; interactive elements carry `uid=` refs.
+1. Run `npx -y chrome-devtools-axi@0.1.33 open <url>` to navigate. Output includes the page's accessibility snapshot; interactive elements carry `uid=` refs.
 2. Interact by ref: `click @<uid>`, `fill @<uid> <text>`, `fillform @<uid>=<val>...`, `hover @<uid>`, `drag @<from> @<to>`, `upload @<uid> <path>`.
 3. Pass refs back exactly as printed, including the `g<N>:` generation prefix. If the page re-rendered since the snapshot, the action fails loudly with `STALE_REF` - run `snapshot` again and retry with fresh refs.
 4. After a state-changing action, confirm the outcome with a fresh `snapshot` (or `eval document.title` / `screenshot <path>`) before reporting success - a valid-ref click can still silently no-op, and `STALE_REF` only catches stale refs.
@@ -56,7 +65,7 @@ built-in:
   "update --check": Report current vs latest without installing
 ```
 
-Run `npx -y chrome-devtools-axi@0.1.29 --help` for flags and environment variables, or `npx -y chrome-devtools-axi@0.1.29 <command> --help` for per-command usage.
+Run `npx -y chrome-devtools-axi@0.1.33 --help` for flags and environment variables, or `npx -y chrome-devtools-axi@0.1.33 <command> --help` for per-command usage.
 
 ## Tips
 
