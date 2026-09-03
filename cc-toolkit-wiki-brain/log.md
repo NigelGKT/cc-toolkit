@@ -5,6 +5,14 @@ where `op` ∈ {bootstrap, ingest, promote, query, lint, manual}. For a live, so
 of current page state (type/status/updated/origin/tags), see [[brain.base]] — this log stays the
 append-only record of *what happened and why*, which a Base view can't reconstruct.
 
+## [2026-09-03 13:31] ingest | Session note — reply-style contract made concrete and hook-enforced
+- Session: [[syntheses/2026-09-03-session-reply-style-enforced-by-hook]]
+- Updated: `CLAUDE.md` `## Output style` rewritten as an enforceable contract; new
+  `hooks/reply-style.js` (`UserPromptSubmit`) re-injects a compressed copy every turn;
+  `settings.json` registers the hook; duplicate memory note reduced to a pointer
+- Lesson: a rule stated as an adjective ("plain English") is not enforceable — it needs a
+  shape, a ban list, and a delivery mechanism that context growth cannot evict
+
 ## [2026-08-05 21:00] promote | background-daemon-thread-for-stateless-admin-jobs + folding-external-wiki-before-decommission
 - New: [[concepts/background-daemon-thread-for-stateless-admin-jobs]], [[playbooks/folding-external-wiki-before-decommission]]
 - Origin: Propex Trading (PNL analytics engine — admin-triggered historic backfill job + Bursa scraper wiki fold-in, 2026)

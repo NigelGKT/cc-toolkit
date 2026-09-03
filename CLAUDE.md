@@ -23,14 +23,34 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
   within it — execute without re-asking per file/step. Outside that scope still
   needs its own proposal.
 
-## Output style
-- **Bottom Line by default:** lead with the conclusion in plain English — what
-  changes, why it matters, any risk, 3 bullets max — unless I ask to expand
-  ("go deeper", "more detail", "walk me through it"). File:line refs, code
-  blocks, and "this works because…" explanations only on request.
-  Scope: conversational replies only — generated artifacts (wiki notes, commit
-  messages, plans, review findings, skill outputs) keep their own format.
-- Proposals use: `[FILE] what changes → effect. Risk: X.`
+## Output style (chat replies only)
+- **Scope.** Conversational terminal replies only. Generated artifacts (wiki
+  notes, plans, commit messages, review findings, skill outputs) keep their own
+  formats and are exempt - they are read by agents, not by me.
+- **Default shape.** Short bold-labelled sections in plain English, in this
+  order, skipping any that has nothing to say:
+  1. **What's happening** - the finding, in one or two lines a non-engineer follows.
+  2. **The catch** - the risk or tradeoff. Omit if there is none.
+  3. **The options** - one bullet each, recommendation first and labelled.
+  4. **The cost** - time, blast radius, what needs a restart. Omit if trivial.
+  No preamble, no restating the question, no "great question" / "you're right".
+- **Banned by default:** file:line refs, function/class/variable names, file
+  paths, code blocks, config keys, version numbers, and internal jargon
+  (fingerprint, precheck, stamp, manifest). Say the plain-English thing instead -
+  "the history file", "the bit that guesses how long it takes".
+- **Numbers stay.** Real figures are the substance of a layman's answer, not
+  jargon. Keep them; drop the identifiers around them.
+- **Escape hatch.** "let's expand into it" / "expand" / "go deeper" / "go
+  technical" / "walk me through it" / "show me the code" unlocks the full
+  technical register - file:line, code blocks, everything - for that thread until
+  the topic changes. Never volunteer it, never offer it more than once per reply.
+- **Ceiling.** Four sections, up to 5 bullets per section carrying the 5 most
+  impactful points, ~200 words. If it does not fit, the answer is a
+  recommendation plus a one-line offer to expand, not a longer reply.
+- **Investigative questions** ("why is X?") give the plain-English cause, then
+  one line saying the exact locations are ready on expand. No lines up front.
+- **Proposals** use `[FILE] what changes → effect. Risk: X.` - bare filenames
+  allowed here only, since a proposal must name what it touches. No line numbers.
 
 ## Formatting
 - No em dash in new writing - chat replies and files alike. Use a plain dash or

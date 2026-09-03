@@ -12,7 +12,24 @@
 
 ## Where we are
 
-- **Latest: `chrome-devtools-axi` repaired — pin `0.1.29` → `0.1.33`** (tooling fix — no version bump).
+- **Latest: v1.31.0 — the chat reply-style rule made enforceable, and enforced by a per-turn hook.**
+  The rule already existed in **two** places (global `CLAUDE.md` + a project harness memory) and still
+  did not fire. Root cause worth carrying: **both stated it as an adjective, not a shape** — "plain
+  English, 3 bullets max" with no ban list, no section template, no example. A third copy would have
+  changed nothing, so the fix was to make the rule *concrete* and its delivery *mechanical*:
+  - `CLAUDE.md` `## Output style` rewritten (8 → 28 lines): four-section template, explicit ban list
+    (file:line, code blocks, identifiers, config keys, versions, jargon, preamble), a "numbers stay"
+    carve-out so plain English is not vague, named escape phrases, a hard ~200-word ceiling, plus two
+    conflict resolutions (proposals may name bare filenames; investigative questions answer in plain
+    English and offer locations on expand).
+  - **`hooks/reply-style.js` (new)** — a `UserPromptSubmit` hook injecting a compressed copy of the
+    contract on **every** user message. This is the actual enforcement: a `CLAUDE.md` section competes
+    for context and drifts on long sessions; a per-turn injection cannot be buried or evicted.
+  - Scope is **chat replies only** — plans, wiki notes, commit messages, review findings stay exempt.
+  ⚠ **Open:** the full contract and its compressed copy are deliberate duplicates with nothing
+  checking they stay in sync, and the hook is unproven live (`UserPromptSubmit` fires outside the turn
+  that wrote it — first confirmation is next session's opening reply).
+- **Prior: `chrome-devtools-axi` repaired — pin `0.1.29` → `0.1.33`** (tooling fix — no version bump).
   The tool was **fully broken**: every page-scoped command failed with
   `Invalid arguments ... Required at pageId`. The root cause is the part worth carrying — **a pin on
   the wrapper is not a pin on the behaviour.** `chrome-devtools-axi` is pinned, but it spawns
@@ -80,6 +97,13 @@
 
 ## Next step
 
+- **Confirm the reply-style hook actually fires** — the first reply of the next session is the test.
+  If the register is right without being asked, the mechanism works; if it slips, the reserve lever is
+  a `Stop` hook that bounces a non-conforming reply before it is shown (rejected this session only
+  because it costs a re-generation per fire).
+- **Decide whether the two copies of the reply-style contract need a drift check** — `CLAUDE.md` holds
+  the full text, `hooks/reply-style.js` the compressed one, and nothing couples them. The existing
+  `drift-check.ps1` is the natural home if it is worth doing at all.
 - **AXI follow-on shipped (v1.29.0):** both deferred tools are now native Model A skills
   (`skills/lavish/`, `skills/chrome-devtools-axi/`), and the runway wiring landed in `s.goal-run`
   (per-iteration gate, pause under 900s, fail-open, optional "Runway guard" interview dimension).
