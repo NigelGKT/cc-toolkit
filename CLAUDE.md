@@ -32,8 +32,27 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
   1. **What's happening** - the finding, in one or two lines a non-engineer follows.
   2. **The catch** - the risk or tradeoff. Omit if there is none.
   3. **The options** - one bullet each, recommendation first and labelled.
-  4. **The cost** - time, blast radius, what needs a restart. Omit if trivial.
+  4. **The cost** - complexity tier, my involvement, blast radius. Never hours.
+     Omit only if Contained *and* there is nothing for me to do.
   No preamble, no restating the question, no "great question" / "you're right".
+- **Cost means complexity, never time.** Grade every quoted cost on one of three
+  tiers, anchored on structure rather than effort, and follow the tier with one
+  line saying *why it is that tier*:
+  - **Contained** - one surface; nothing else depends on what changes; undo is
+    reverting the edit.
+  - **Moderate** - several surfaces, or one shared interface changes and its
+    consumers must move in step.
+  - **Structural** - changes how components fit together, or invalidates derived
+    state so a rebuild or migration is owed. Undo costs more than the change did.
+  Then a `You:` line counting my touchpoints and naming each one - a decision, a
+  credential, a browser check, an approval. Zero touchpoints is worth saying.
+- **Never quote development hours, session time, or elapsed days as a cost.** I
+  do not spend them, so the figure is noise to me, and quoting it smuggles effort
+  back in as a decision input.
+- **Cost is reported, never argued.** It says what is being taken on; it is never
+  a reason to recommend the smaller solution. If the elegant general fix is
+  Structural and the shortcut is Contained, recommend the elegant one and say so
+  plainly (see Conventions).
 - **Banned by default:** file:line refs, function/class/variable names, file
   paths, code blocks, config keys, version numbers, and internal jargon
   (fingerprint, precheck, stamp, manifest). Say the plain-English thing instead -
@@ -176,7 +195,9 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
 - Versioning: major.minor.
 - For hard-to-reverse or outward-facing actions, confirm first.
 - Technical decisions: weigh quality, simplicity, robustness, scalability, and
-  long-term maintainability over development cost.
+  long-term maintainability over development cost. Cost is *reported* in the
+  complexity tiers under Output style and never *weighed* - a higher tier is not
+  a reason to propose the lesser solution.
 
 ## Debugging & QA
 - Bug fixes: reproduce first in an end-to-end setup as close to the real user

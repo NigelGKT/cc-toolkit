@@ -5,14 +5,35 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-09-03.
+> Last updated: 2026-09-10.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: v1.31.0 — the chat reply-style rule made enforceable, and enforced by a per-turn hook.**
+- **Latest: v1.32.0 — a quoted cost means complexity, never time.**
+  The operator rejected an estimate given in development hours on the grounds that human effort must
+  never influence an implementation choice — quality and longevity should. The finding was that the
+  contract **already contradicted itself**: `## Conventions` said weigh maintainability *over
+  development cost*, while `## Output style` named **time** as the first thing a cost line reports,
+  so every quoted hour smuggled back the exact input the other rule bans. Fixed as edits to both
+  bullets, not a new section.
+  - `CLAUDE.md` `## Output style` — cost is now a three-tier grade: **Contained** (one surface,
+    nothing depends on it, undo is reverting the edit) / **Moderate** (several surfaces, or a shared
+    interface changes and its consumers must move in step) / **Structural** (changes how components
+    fit together, or invalidates derived state so a rebuild is owed). Anchored on **structure rather
+    than effort** so the grade cannot decay back into an effort estimate under a new label. Each
+    tier carries one line of justification — an unjustified tier is unfalsifiable. Plus a `You:`
+    line counting the operator's touchpoints, the one currency he actually spends.
+  - Two hard rules: **never quote hours, session time, or elapsed days**, and **cost is reported,
+    never argued** — a higher tier is never grounds to recommend the smaller solution.
+  - `CLAUDE.md` `## Conventions` cross-referenced to the tiers so the two cannot drift apart again.
+  - **`hooks/reply-style.js` re-synced in the same pass** — it named "The cost" but defined nothing,
+    so the rule would have shipped living only in the file that drifts. Pipe-tested after the edit.
+  ⚠ **The 2026-09-03 drift thread is now confirmed rather than theoretical** — it materialised on
+  the very next contract edit, and was caught by that file's own header comment, not by a mechanism.
+- **Prior: v1.31.0 — the chat reply-style rule made enforceable, and enforced by a per-turn hook.**
   The rule already existed in **two** places (global `CLAUDE.md` + a project harness memory) and still
   did not fire. Root cause worth carrying: **both stated it as an adjective, not a shape** — "plain
   English, 3 bullets max" with no ban list, no section template, no example. A third copy would have
@@ -97,13 +118,13 @@
 
 ## Next step
 
-- **Confirm the reply-style hook actually fires** — the first reply of the next session is the test.
-  If the register is right without being asked, the mechanism works; if it slips, the reserve lever is
-  a `Stop` hook that bounces a non-conforming reply before it is shown (rejected this session only
-  because it costs a re-generation per fire).
-- **Decide whether the two copies of the reply-style contract need a drift check** — `CLAUDE.md` holds
-  the full text, `hooks/reply-style.js` the compressed one, and nothing couples them. The existing
-  `drift-check.ps1` is the natural home if it is worth doing at all.
+- **Build the reply-style drift check — no longer a "decide whether".** `CLAUDE.md` holds the full
+  contract, `hooks/reply-style.js` the compressed one, and nothing couples them. On 2026-09-10 the
+  gap fired on the **first** contract edit after it was flagged: the hook named "The cost" but
+  carried no definition, and only the file's own header comment stopped a stale copy shipping. A
+  header comment is not a mechanism. `drift-check.ps1` is the natural home.
+- ✅ **Reply-style hook confirmed firing** (2026-09-10) — the injected reminder is present on every
+  user message across a long multi-topic session. The reserve `Stop` hook stays unbuilt and unneeded.
 - **AXI follow-on shipped (v1.29.0):** both deferred tools are now native Model A skills
   (`skills/lavish/`, `skills/chrome-devtools-axi/`), and the runway wiring landed in `s.goal-run`
   (per-iteration gate, pause under 900s, fail-open, optional "Runway guard" interview dimension).
