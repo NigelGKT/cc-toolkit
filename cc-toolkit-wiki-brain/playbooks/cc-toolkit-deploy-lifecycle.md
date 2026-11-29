@@ -2,7 +2,7 @@
 type: playbook
 tags: [deploy, lifecycle, runbook, cc-toolkit, meta]
 origin: GKT cc-toolkit (toolkit deploy + cleanup lifecycle, 2026)
-updated: 2026-07-17
+updated: 2026-11-29
 status: stable
 ---
 
@@ -114,8 +114,16 @@ newer are **skipped**, not harvested (that direction is a deploy, not a harvest)
 
 `settings.json` gets special handling: rather than a raw byte diff, it's compared after
 stripping the runtime keys plugin hydration writes (`enabledPlugins`,
-`extraKnownMarketplaces`) and canonicalizing key order — so a deploy's own side-effects never
-register as drift needing harvest.
+`extraKnownMarketplaces`) and the machine's own preferences (`model`, `effortLevel`,
+`modelSettings`), and canonicalizing key order — so neither a deploy's side-effects nor a model
+switch registers as drift needing harvest. Deploy merges rather than overwrites this one file, so
+the machine's three preference keys survive.
+
+`skills/synced/` (skills the claude.ai account syncs down by itself) is machine-only: never
+compared, harvested or committed.
+
+**Only a real deploy installs prerequisites.** Audit, `-Harvest`, `-HarvestPlugins` and `-Check`
+report a missing Node.js or Claude Code and change nothing.
 
 **Always run the dry run first and read the candidate list before `-Force`** — harvest has no
 per-file filter; it sweeps up everything classified as a candidate in one pass, including
@@ -217,7 +225,8 @@ non-interactive shell and demands you type the machine's hostname to confirm.
 ## Why -Force is safe (not destructive) in setup
 
 `setup.ps1 -Force` is a **confirmation gate past the audit stop**, not a wipe. It takes a
-timestamped backup first, then *merges* toolkit files in (`Copy-Item -Recurse -Force`) — it
+timestamped backup first, then *merges* toolkit files in (`Copy-Item -Recurse -Force`;
+`settings.json` is key-merged so machine preferences survive) — it
 never mirror-deletes and never touches secrets (`.credentials.json`, `settings.local.json`)
 or runtime state. Contrast `cleanup.ps1 -Force`, which **is** destructive (removes all of
 `~/.claude`) — hence its extra human gate.

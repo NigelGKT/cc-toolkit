@@ -65,6 +65,10 @@ $ToolkitItems = @('CLAUDE.md', 'settings.json', 'skills', 'scripts', 'hooks', 'c
 # Things we must NEVER deploy or overwrite (secrets / local overrides).
 $NeverTouch = @('.credentials.json', 'settings.local.json')
 
+# Folders inside a toolkit item that belong to the machine: never compared or harvested.
+# skills\synced holds the skills the claude.ai account syncs down by itself.
+$MachineOnlyDirs = @('skills\synced')
+
 # Declarative plugin manifest: the marketplaces + installed plugin *names* only.
 # ~/.claude/plugins/ itself is runtime state (gitignored, self-updating, machine-specific
 # paths) - we version the *intent* and re-hydrate the bytes on deploy via the claude CLI.
@@ -81,8 +85,21 @@ $DefaultMarketplaces = @('claude-plugins-official')
 #     the gitignored ~/.claude/plugins/ runtime bytes are excluded).
 #   - model / effortLevel: rewritten in-place by /model and the effort toggle every session,
 #     so they drift per-machine by design - machine-local runtime prefs, not shared config.
-# Extend this list if new runtime keys appear.
-$SettingsRuntimeKeys = @('enabledPlugins', 'extraKnownMarketplaces', 'model', 'effortLevel')
+#   - modelSettings: the same, per model.
+# Extend this list if new runtime keys appear. Deploy keeps the machine's model, effortLevel
+# and modelSettings (MACHINE_KEYS in deployment/merge-settings.js).
+$SettingsRuntimeKeys = @('enabledPlugins', 'extraKnownMarketplaces', 'model', 'effortLevel', 'modelSettings')
+
+# -- Detect an existing Claude Code config ---------------------------
+$existing = $false
+if (Test-Path $ClaudeHome) {
+    foreach ($item in $ToolkitItems) {
+        if (Test-Path (Join-Path $ClaudeHome $item)) { $existing = $true; break }
+    }
+}
+
+# Only a real deploy may install anything; audits, harvests and previews just report.
+$Deploying = -not ($Check -or $Harvest -or $HarvestPlugins) -and ($Force -or -not $existing)
 
 # Header + prerequisite checks: skipped for -Check (must be silent + side-effect-free,
 # since it runs from a SessionStart hook on every launch).
@@ -94,7 +111,7 @@ Write-Host "  repo : $RepoRoot"
 Write-Host "  dest : $ClaudeHome"
 Write-Host ""
 
-# -- Prerequisite check (git: report only; Node.js + Claude Code: auto-install) --
+# -- Prerequisite check (git: report only; Node.js + Claude Code: installed on deploy only) --
 Write-Host "Prerequisites:"
 
 # git - report only (requires manual install / admin judgment)
@@ -107,6 +124,8 @@ if (Get-Command git -ErrorAction SilentlyContinue) {
 # Node.js - auto-install via winget if missing
 if (Get-Command node -ErrorAction SilentlyContinue) {
     Write-Host "  [ok]   Node.js" -ForegroundColor Green
+} elseif (-not $Deploying) {
+    Write-Host "  [miss] Node.js  ->  installed on deploy (-Force)" -ForegroundColor Yellow
 } else {
     Write-Host "  [miss] Node.js - attempting install via winget..." -ForegroundColor Yellow
     if (Get-Command winget -ErrorAction SilentlyContinue) {
@@ -122,9 +141,11 @@ if (Get-Command node -ErrorAction SilentlyContinue) {
     }
 }
 
-# Claude Code - auto-install via npm if missing
+# Claude Code - installed via npm if missing, on deploy only
 if (Get-Command claude -ErrorAction SilentlyContinue) {
     Write-Host "  [ok]   Claude Code" -ForegroundColor Green
+} elseif (-not $Deploying) {
+    Write-Host "  [miss] Claude Code  ->  installed on deploy (-Force)" -ForegroundColor Yellow
 } else {
     if (Get-Command npm -ErrorAction SilentlyContinue) {
         Write-Host "  [miss] Claude Code - installing via npm..." -ForegroundColor Yellow
@@ -152,6 +173,9 @@ function Get-ItemFiles($base, $item) {
     }
     Get-ChildItem -Path $p -Recurse -File | ForEach-Object {
         [pscustomobject]@{ Rel = $_.FullName.Substring($base.Length).TrimStart('\'); Full = $_.FullName }
+    } | Where-Object {
+        $rel = $_.Rel
+        -not ($MachineOnlyDirs | Where-Object { $rel.StartsWith("$_\", [StringComparison]::OrdinalIgnoreCase) })
     }
 }
 
@@ -383,14 +407,6 @@ if ($Check) {
     return
 }
 
-# -- Detect an existing Claude Code config ---------------------------
-$existing = $false
-if (Test-Path $ClaudeHome) {
-    foreach ($item in $ToolkitItems) {
-        if (Test-Path (Join-Path $ClaudeHome $item)) { $existing = $true; break }
-    }
-}
-
 # -- EXISTING CONFIG + no -Force: audit + harvest report, change nothing --
 if ($existing -and -not $Force) {
     Write-Host "Existing Claude Code config detected at $ClaudeHome" -ForegroundColor Yellow
@@ -475,7 +491,11 @@ foreach ($item in $ToolkitItems) {
     $src = Join-Path $RepoRoot $item
     if (-not (Test-Path $src)) { continue }
     $dst = Join-Path $ClaudeHome $item
-    if (Test-Path $src -PathType Leaf) {
+    if ($item -eq 'settings.json' -and (Get-Command node -ErrorAction SilentlyContinue)) {
+        # Merge rather than overwrite, so this machine's model preferences survive.
+        & node (Join-Path $RepoRoot 'deployment\merge-settings.js') $src $dst
+        if ($LASTEXITCODE -ne 0) { throw "settings.json deploy failed; previous file is in $backup" }
+    } elseif (Test-Path $src -PathType Leaf) {
         Copy-Item -Path $src -Destination $dst -Force
     } else {
         if (-not (Test-Path $dst)) { New-Item -ItemType Directory -Path $dst -Force | Out-Null }

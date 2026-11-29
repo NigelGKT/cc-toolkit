@@ -87,6 +87,10 @@ TOOLKIT_ITEMS=(CLAUDE.md settings.json skills scripts cc-toolkit-wiki-brain stat
 # Things we must NEVER deploy or overwrite (secrets / local overrides).
 NEVER_TOUCH=(.credentials.json settings.local.json)
 
+# Folders inside a toolkit item that belong to the machine: never compared or harvested.
+# skills/synced holds the skills the claude.ai account syncs down by itself.
+MACHINE_ONLY_DIRS=(skills/synced)
+
 # Declarative plugin manifest: the marketplaces + installed plugin *names* only.
 # ~/.claude/plugins/ itself is runtime state (gitignored) - version the intent, re-hydrate
 # the bytes on deploy via the claude CLI.
@@ -95,6 +99,20 @@ MACHINE_PLUGINS_DIR="$CLAUDE_HOME/plugins"
 # Marketplaces that ship as Claude Code defaults - skip in harvest unless a listed plugin
 # actually depends on one (a plugin's marketplace is the segment after its last '@').
 DEFAULT_MARKETPLACES="claude-plugins-official"
+
+# ── Detect an existing Claude Code config ───────────────────────────
+existing=0
+if [ -d "$CLAUDE_HOME" ]; then
+  for item in "${TOOLKIT_ITEMS[@]}"; do
+    if [ -e "$CLAUDE_HOME/$item" ]; then existing=1; break; fi
+  done
+fi
+
+# Only a real deploy may install anything; audits, harvests and previews just report.
+DEPLOYING=0
+if [ "$CHECK" -eq 0 ] && [ "$HARVEST" -eq 0 ] && [ "$HARVEST_PLUGINS" -eq 0 ]; then
+  if [ "$FORCE" -eq 1 ] || [ "$existing" -eq 0 ]; then DEPLOYING=1; fi
+fi
 
 # Banner + prerequisite checks: skipped for --check (must be silent + side-effect-free,
 # since it runs from a SessionStart hook on every launch).
@@ -106,7 +124,7 @@ say  "  repo : $REPO_ROOT"
 say  "  dest : $CLAUDE_HOME"
 say ""
 
-# ── Prerequisite check (git: report only; Node.js + Claude Code: auto-install) ──
+# ── Prerequisite check (git: report only; Node.js + Claude Code: installed on deploy only) ──
 say "Prerequisites:"
 
 # git — report only (requires manual install / distro judgment)
@@ -119,6 +137,8 @@ fi
 # Node.js — auto-install via nvm if missing (no sudo; self-sources for this run)
 if command -v node >/dev/null 2>&1; then
   sayc "$C_GREEN" "  [ok]   Node.js"
+elif [ "$DEPLOYING" -eq 0 ]; then
+  sayc "$C_YELLOW" "  [miss] Node.js  ->  installed on deploy (--force)"
 else
   sayc "$C_YELLOW" "  [miss] Node.js — attempting install via nvm..."
   export NVM_DIR="$HOME/.nvm"
@@ -141,9 +161,11 @@ else
   fi
 fi
 
-# Claude Code — auto-install via npm if missing
+# Claude Code — installed via npm if missing, on deploy only
 if command -v claude >/dev/null 2>&1; then
   sayc "$C_GREEN" "  [ok]   Claude Code"
+elif [ "$DEPLOYING" -eq 0 ]; then
+  sayc "$C_YELLOW" "  [miss] Claude Code  ->  installed on deploy (--force)"
 else
   if command -v npm >/dev/null 2>&1; then
     sayc "$C_YELLOW" "  [miss] Claude Code — installing via npm..."
@@ -181,14 +203,15 @@ stat_mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null; }
 # ── Canonical-JSON compare for settings.json (mirrors setup.ps1) ─────────────────────
 # settings.json drifts after every deploy/session: plugin hydration appends
 # enabledPlugins/extraKnownMarketplaces, and /model + the effort toggle rewrite
-# model/effortLevel locally every session. Strip those runtime keys, sort object keys
-# recursively, hash the canonical form - so only real content changes register as drift.
-# Keep SETTINGS_RUNTIME_KEYS in sync with setup.ps1's $SettingsRuntimeKeys.
+# model/effortLevel/modelSettings locally every session. Strip those runtime keys, sort object
+# keys recursively, hash the canonical form - so only real content changes register as drift.
+# Keep SETTINGS_RUNTIME_KEYS in sync with setup.ps1's $SettingsRuntimeKeys. Deploy keeps the
+# machine's model/effortLevel/modelSettings (MACHINE_KEYS in deployment/merge-settings.js).
 settings_canonical_json() {
   have_node || return 1
   node -e '
     const fs = require("fs");
-    const SETTINGS_RUNTIME_KEYS = ["enabledPlugins", "extraKnownMarketplaces", "model", "effortLevel"];
+    const SETTINGS_RUNTIME_KEYS = ["enabledPlugins", "extraKnownMarketplaces", "model", "effortLevel", "modelSettings"];
     function canon(o) {
       if (Array.isArray(o)) return o.map(canon);
       if (o && typeof o === "object") {
@@ -225,7 +248,11 @@ list_item_files() {
     printf '%s\t%s\n' "$item" "$p"
   else
     find "$p" -type f | while IFS= read -r f; do
-      printf '%s\t%s\n' "${f#"$base"/}" "$f"
+      local rel="${f#"$base"/}" dir skip=0
+      for dir in "${MACHINE_ONLY_DIRS[@]}"; do
+        case "$rel" in "$dir"/*) skip=1 ;; esac
+      done
+      if [ "$skip" -eq 0 ]; then printf '%s\t%s\n' "$rel" "$f"; fi
     done
   fi
 }
@@ -453,13 +480,6 @@ if [ "$CHECK" -eq 1 ]; then
   exit 0
 fi
 
-# ── Detect an existing Claude Code config ───────────────────────────
-existing=0
-if [ -d "$CLAUDE_HOME" ]; then
-  for item in "${TOOLKIT_ITEMS[@]}"; do
-    if [ -e "$CLAUDE_HOME/$item" ]; then existing=1; break; fi
-  done
-fi
 
 # ── EXISTING CONFIG + no --force: audit + harvest report, change nothing ──
 if [ "$existing" -eq 1 ] && [ "$FORCE" -eq 0 ]; then
@@ -551,7 +571,10 @@ for item in "${TOOLKIT_ITEMS[@]}"; do
   src="$REPO_ROOT/$item"
   [ -e "$src" ] || continue
   dst="$CLAUDE_HOME/$item"
-  if [ -f "$src" ]; then
+  if [ "$item" = "settings.json" ] && have_node; then
+    # Merge rather than overwrite, so this machine's model preferences survive.
+    node "$REPO_ROOT/deployment/merge-settings.js" "$src" "$dst"
+  elif [ -f "$src" ]; then
     cp -f "$src" "$dst"
   else
     mkdir -p "$dst"

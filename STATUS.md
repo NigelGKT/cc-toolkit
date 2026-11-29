@@ -5,14 +5,22 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-09-10.
+> Last updated: 2026-11-29.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: v1.32.0 — a quoted cost means complexity, never time.**
+- **Latest: v1.33.0 - setup script made safe to preview and kinder to the machine.**
+  - Audit and harvest runs no longer install Node.js or Claude Code; only a real deploy does.
+    A harvest dry run had installed a second Claude Code because the calling shell had a stale PATH.
+  - `skills/synced/` is never compared or harvested (it was 231 of 232 harvest candidates).
+  - Deploy keeps the machine's `model`, `effortLevel`, `modelSettings` via `deployment/merge-settings.js`.
+  - Two playbooks promoted: porting a spreadsheet dashboard against pinned numbers; handing commands in code blocks.
+  - Verified with throwaway sandbox tests (fake home, stub installers); the Unix script was exercised
+    under Git Bash only, not on a real Mac or Linux machine.
+- **Prior: v1.32.0 — a quoted cost means complexity, never time.**
   The operator rejected an estimate given in development hours on the grounds that human effort must
   never influence an implementation choice — quality and longevity should. The finding was that the
   contract **already contradicted itself**: `## Conventions` said weigh maintainability *over
@@ -163,12 +171,14 @@
   `drift-check.sh` plus a way for the hook to pick the right script per OS — a real design question,
   not a mechanical port. Zero live impact today (Windows-primary); found during the v1.21.0
   `setup.sh` parity work.
-- **`settings.json` working-tree copy still dirty** — pre-existing unrelated drift (key reorder +
-  runtime keys), excluded from every commit by name. `git checkout -- settings.json` would clear it
-  outright; low priority since it never rides along.
-- **Deploy-DOWN still overwrites live `model`/`effortLevel`** from the master on `-Force`/`--force`
-  (both Windows and now Unix) — rare, and arguably fine; a merge-instead-of-copy for those two keys
-  is a separate optional fix. Noted since v1.20.0.
+- **`skills/bbq-financials-summary/` is harvested but uncommitted** - decide whether a business-specific
+  skill belongs in the toolkit; until then it shows as untracked.
+- **Reply-style rule bans code blocks with no exception for commands** - a Windows path lost a backslash
+  and the command failed. Candidate edit to `CLAUDE.md` and `hooks/reply-style.js` together.
+- **`setup.sh` does not sync `hooks` or `drift-check.ps1`** (`setup.ps1` does) - parity gap.
+- **`setup.ps1` mis-computes relative paths when the home or repo path is a shortened 8.3 name** - only
+  seen in a sandbox.
+- **The setup sandbox tests are not in the repo** - worth adding if the script changes again.
 
 ## Reference
 

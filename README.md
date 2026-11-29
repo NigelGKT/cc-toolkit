@@ -91,6 +91,9 @@ What happens depends on the machine:
   `-Force` takes a lightweight backup of the toolkit files to
   `~/.claude backups/<timestamp>` first, then merge-copies the toolkit in and hydrates the
   plugins listed in `plugins.json` (`claude plugin marketplace add` + `install` — idempotent).
+  This machine's `model`, `effortLevel` and `modelSettings` are kept.
+
+Only a real deploy installs missing Node.js or Claude Code; audit and harvest runs just report.
 
 ## Plugins — install locally, harvest up
 
@@ -125,7 +128,8 @@ git add -A && git commit -m "harvest: <what>" && git push
 
 It lists **NEW-UP** (here, not in the repo) and **CHANGED-UP** (edited here, newer than the
 repo), copies them into the repo on `-Force`, and **skips** any file where the repo is newer
-(that's a deploy-DOWN, not a harvest). Secrets are never harvested.
+(that's a deploy-DOWN, not a harvest). Secrets are never harvested, and neither is
+`skills/synced/` (skills your claude.ai account syncs down).
 
 ## Stay in sync automatically — the drift reminder
 

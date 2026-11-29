@@ -2,7 +2,7 @@
 type: harness
 tags: [hooks, permissions, settings, statusline, settings-local]
 origin: GKT cc-toolkit (harness process mapping, 2026)
-updated: 2026-08-04
+updated: 2026-11-29
 status: stable
 ---
 
@@ -22,9 +22,10 @@ do, and what data drives the statusline.
 `setup.ps1`'s `$NeverTouch` list hard-codes `settings.local.json` (alongside
 `.credentials.json`) as something deploy and harvest must never read or write — see
 [[../playbooks/cc-toolkit-deploy-lifecycle]]. `model` and `effortLevel` inside `settings.json`
-are a related but distinct case: they *are* deployed, but excluded from the drift *comparison*
-(`$SettingsRuntimeKeys`) because `/model` and the effort toggle rewrite them locally every
-session — see the 2026-07-18 session note for the fix.
+and `modelSettings` are a related but distinct case: the machine's own value wins on deploy
+(`deployment/merge-settings.js`; the repo value only seeds a machine that has none), and they are
+excluded from the drift *comparison* (`$SettingsRuntimeKeys`) because `/model` and the effort
+toggle rewrite them locally every session.
 
 ## Hook mechanics
 

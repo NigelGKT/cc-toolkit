@@ -1,7 +1,7 @@
 # Global Brain — Index
 
 The cross-project knowledge well. Deploys to every machine via `cc-toolkit`.
-Last updated: 2026-08-22.
+Last updated: 2026-11-29.
 
 ## Concepts
 
@@ -21,6 +21,8 @@ Last updated: 2026-08-22.
 
 Client-agnostic lessons and checklists — see [[playbooks/README|playbooks/]] for the zone's charter.
 
+- [[playbooks/port-spreadsheet-dashboard-against-pinned-numbers]] — rebuilding a trusted spreadsheet dashboard: prove the rules reproduce its figures before building, pin them as tests, check whether "raw" is really raw
+- [[playbooks/hand-over-commands-in-code-blocks]] — commands a person must type go in code blocks; ordinary Markdown silently eats backslashes and the command fails
 - [[playbooks/build-then-swap-for-write-once-state]] — a long job writing incrementally into a write-once store leaves partial state on interruption that **blocks its own retry**. Build into a scratch file, swap atomically on success; idempotence comes free
 - [[playbooks/cc-toolkit-deploy-lifecycle]] — the toolkit's own runbook: spin up → work → grow the brain → clean exit (with flowchart)
 - [[playbooks/prove-empty-diff-before-consolidating]] — before merging diverged duplicate code, prove the observable diff is empty: trace upstream (can the divergent input occur?) + downstream (does a shared formatter already normalize it?) before consolidating
@@ -48,6 +50,7 @@ How the toolkit has failed — open questions with evidence attached, **not** se
 
 ## Syntheses
 
+- [[syntheses/2026-11-29-session-setup-script-safety]] - 2026-11-29 - Setup previews no longer install anything, synced skills are never harvested, deploy keeps the machine's model preferences (v1.33.0)
 - [[syntheses/2026-09-10-session-cost-means-complexity-not-time]] - 2026-09-10 - The cost section of a reply stopped meaning **time** and started meaning **complexity**. The finding was a contradiction already sitting in the contract: `## Conventions` says weigh maintainability **over development cost**, while `## Output style` named **time** as the first thing a cost line reports, so every quoted hour smuggled back the exact input the other rule bans. Cost is now a three-tier grade (Contained / Moderate / Structural) anchored on **structure rather than effort** so it cannot decay into an effort estimate under a new name, each tier justified in one line because an unjustified tier is unfalsifiable, plus a `You:` line counting the operator's touchpoints — the one currency he actually spends and had never been quoted. Two hard rules: never quote hours or elapsed time, and **cost is reported, never argued**. ⚠ The 2026-09-03 drift thread **materialised on the very next contract edit** — the hook named "The cost" and defined nothing, and was caught by a header comment rather than any mechanism (v1.32.0)
 - [[syntheses/2026-09-03-session-reply-style-enforced-by-hook]] - 2026-09-03 - The chat reply-style rule existed in **two** places and still failed to fire, because both said "plain English" without defining a shape. Rewrote `CLAUDE.md`'s `## Output style` into an enforceable contract (four-section template, explicit ban list, named escape phrases, hard ceiling) and added `hooks/reply-style.js`, a `UserPromptSubmit` hook that re-injects a compressed copy on **every** user message — the lever that cannot be evicted from a long session's context. Reduced the duplicate memory note to a pointer. The lesson: **a rule stated as an adjective is not enforceable; a third copy of the same words fixes nothing** (v1.31.0)
 - [[syntheses/2026-09-03-session-chrome-devtools-axi-pin-repair]] - 2026-09-03 - `chrome-devtools-axi` pin bumped `0.1.29` -> `0.1.33` after every page-scoped command was found broken. Root cause: **a pin on the wrapper is not a pin on the behaviour** — the wrapper is pinned but spawns `chrome-devtools-mcp@latest`, an unpinned dependency behind a pinned façade; that dependency went `0.x -> 1.x` and made `pageId` a required argument, so every call died with `Invalid arguments ... Required at pageId`. Diagnostic signature worth knowing: `open` reported success while `pages` showed `about:blank`/`selected:false` and every page-scoped command failed identically. Fix verified against the failing commands before shipping. Open: whether `0.1.33` still spawns `@latest` (if so this is a reset, not a cure)

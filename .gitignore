@@ -25,6 +25,9 @@ settings.local.json
 .claude/plans/
 .claude/worktrees/
 
+# Skills synced down from the claude.ai account (machine-local, never harvested)
+skills/synced/
+
 # === OS / editor noise ===
 Thumbs.db
 Desktop.ini
