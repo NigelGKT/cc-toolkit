@@ -5,14 +5,20 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-11-29.
+> Last updated: 2026-12-02.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: v1.33.0 - setup script made safe to preview and kinder to the machine.**
+- **Latest: v1.34.0 - a standing rule for parallel agent sessions.**
+  - New `CLAUDE.md` section `## Parallel sessions`: overlapping work (shared behaviour, not just shared
+    files) runs one session at a time; independent work may run in parallel, each in its own working copy.
+  - Each parallel session states what it changes and relies on; the session that combines second owns the
+    result; a clean merge and green checks do not prove the combination, so exercise both features together.
+  - Playbook promoted: `playbooks/parallel-sessions-on-one-project`. Evidence is one incident, so the rule is advisory with no enforcement mechanism yet.
+- **Prior: v1.33.0 - setup script made safe to preview and kinder to the machine.**
   - Audit and harvest runs no longer install Node.js or Claude Code; only a real deploy does.
     A harvest dry run had installed a second Claude Code because the calling shell had a stale PATH.
   - `skills/synced/` is never compared or harvested (it was 231 of 232 harvest candidates).
@@ -164,15 +170,13 @@
   session authors **directly in the repo**, harvest is a correct no-op and the dry-run says so;
   forcing it would only import noise. The skill should state that explicitly. **Recurred 2026-08-26**
   — second promotion session in a row where the dry run reported "nothing to harvest" and the force
-  step was correctly skipped. Two data points now; worth just fixing the wording.
+  step was correctly skipped. **Third time 2026-12-02.** Worth just fixing the wording.
 - **Cross-platform `SessionStart` hook wiring** — the hook command is hardcoded to
   `powershell -NoProfile -File ~/.claude/drift-check.ps1` in the one shared `settings.json`, so
   even with `setup.sh --check` now built, nothing auto-invokes it on a Mac/Linux machine. Needs a
   `drift-check.sh` plus a way for the hook to pick the right script per OS — a real design question,
   not a mechanical port. Zero live impact today (Windows-primary); found during the v1.21.0
   `setup.sh` parity work.
-- **`skills/bbq-financials-summary/` is harvested but uncommitted** - decide whether a business-specific
-  skill belongs in the toolkit; until then it shows as untracked.
 - **Reply-style rule bans code blocks with no exception for commands** - a Windows path lost a backslash
   and the command failed. Candidate edit to `CLAUDE.md` and `hooks/reply-style.js` together.
 - **`setup.sh` does not sync `hooks` or `drift-check.ps1`** (`setup.ps1` does) - parity gap.

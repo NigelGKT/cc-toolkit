@@ -98,6 +98,18 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
 - On resume, re-anchor from the checkpoint note instead of asking me to re-explain
   where things stand.
 
+## Parallel sessions
+- Gate: overlapping work (shared behaviour, not just shared files: the same screen,
+  server, data or assumptions) runs one session at a time. Independent work may run in
+  parallel, each in its own working copy. Doubt counts as overlap.
+- Before a parallel session starts building, it states what it will change and what it
+  relies on staying true. The session that combines second owns the combined result.
+- Combine early and small. A clean merge and green checks do not prove the combination
+  works: exercise both features together in the real app and add a check for the
+  combination. Stage only your own lines in shared files, and hand the other session a
+  short note of what was committed and the expected conflicts.
+- Detail: the `parallel-sessions-on-one-project` playbook in the global brain.
+
 ## Memory architecture (three-tier, per project)
 - Project memory splits by **rate-of-change**, not topic. Three tiers:
 

@@ -221,3 +221,12 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 ## [2026-11-29 14:19] ingest | Session note - setup script safety
 - New page: [[syntheses/2026-11-29-session-setup-script-safety]]
 - Updated: [[index]], [[harness/hooks-and-permissions]], [[playbooks/cc-toolkit-deploy-lifecycle]]
+
+## [2026-12-02 16:01] promote | Parallel agent sessions on one project
+- New page: [[playbooks/parallel-sessions-on-one-project]]
+- Updated: [[index]]
+
+## [2026-12-02 16:04] ingest | Session note - parallel agent sessions rule
+- Source: [[syntheses/2026-12-02-session-parallel-sessions-rule]]
+- New pages: [[syntheses/2026-12-02-session-parallel-sessions-rule]]
+- Updated: [[index]]

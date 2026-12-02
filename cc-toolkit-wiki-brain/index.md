@@ -1,7 +1,7 @@
 # Global Brain — Index
 
 The cross-project knowledge well. Deploys to every machine via `cc-toolkit`.
-Last updated: 2026-11-29.
+Last updated: 2026-12-02.
 
 ## Concepts
 
@@ -30,6 +30,7 @@ Client-agnostic lessons and checklists — see [[playbooks/README|playbooks/]] f
 - [[playbooks/venv-setup-workflow]] — Python venv/requirements.txt setup via `scripts/new-pyproject.ps1` + `/s.venv-setup`: import-scan-driven sync, one-package-at-a-time install, delete-and-rerun on breakage
 - [[playbooks/ingest-drifting-feeds-by-name]] — parse external feeds by column name against a canonical union (subset OK, flag unknown cols); profile signal-vs-noise before designing output
 - [[playbooks/folding-external-wiki-before-decommission]] — before retiring a satellite repo's wiki, verify its raw data made the trip byte-identical, migrate durable notes near-verbatim under the same filename, condense session history into one provenance note, and hand the actual decommission call to whoever owns it
+- [[playbooks/parallel-sessions-on-one-project]] — two agent sessions on one project: git catches textual clashes, but semantic ones merge silently and pass both suites; gate overlap to one-at-a-time, parallelise only independent work, declare assumptions first, verify the combination in the real app
 - [[playbooks/pixel-diff-regression-for-no-build-frontends]] — restyling a single-file frontend with no tests: reuse the app's own persisted state snapshots as fixtures, prove zero noise by running twice unchanged, check surface *reachability* before trusting a zero diff, measure geometry rather than eyeballing it, and let the harness tell you when to abandon a planned change
 
 ## Harness
@@ -50,6 +51,7 @@ How the toolkit has failed — open questions with evidence attached, **not** se
 
 ## Syntheses
 
+- [[syntheses/2026-12-02-session-parallel-sessions-rule]] - 2026-12-02 - Semantic clashes between parallel agent sessions merge silently and pass both suites; promoted a playbook and a short standing `## Parallel sessions` rule (gate overlap to one-at-a-time, parallelise only independent work, verify the combination) (v1.34.0)
 - [[syntheses/2026-11-29-session-setup-script-safety]] - 2026-11-29 - Setup previews no longer install anything, synced skills are never harvested, deploy keeps the machine's model preferences (v1.33.0)
 - [[syntheses/2026-09-10-session-cost-means-complexity-not-time]] - 2026-09-10 - The cost section of a reply stopped meaning **time** and started meaning **complexity**. The finding was a contradiction already sitting in the contract: `## Conventions` says weigh maintainability **over development cost**, while `## Output style` named **time** as the first thing a cost line reports, so every quoted hour smuggled back the exact input the other rule bans. Cost is now a three-tier grade (Contained / Moderate / Structural) anchored on **structure rather than effort** so it cannot decay into an effort estimate under a new name, each tier justified in one line because an unjustified tier is unfalsifiable, plus a `You:` line counting the operator's touchpoints — the one currency he actually spends and had never been quoted. Two hard rules: never quote hours or elapsed time, and **cost is reported, never argued**. ⚠ The 2026-09-03 drift thread **materialised on the very next contract edit** — the hook named "The cost" and defined nothing, and was caught by a header comment rather than any mechanism (v1.32.0)
 - [[syntheses/2026-09-03-session-reply-style-enforced-by-hook]] - 2026-09-03 - The chat reply-style rule existed in **two** places and still failed to fire, because both said "plain English" without defining a shape. Rewrote `CLAUDE.md`'s `## Output style` into an enforceable contract (four-section template, explicit ban list, named escape phrases, hard ceiling) and added `hooks/reply-style.js`, a `UserPromptSubmit` hook that re-injects a compressed copy on **every** user message — the lever that cannot be evicted from a long session's context. Reduced the duplicate memory note to a pointer. The lesson: **a rule stated as an adjective is not enforceable; a third copy of the same words fixes nothing** (v1.31.0)
