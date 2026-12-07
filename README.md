@@ -34,7 +34,7 @@ cc-toolkit/
 
 The repo is **flat by design**: each top-level item maps 1:1 to a file/folder inside
 `~/.claude`. `setup.ps1` / `setup.sh` copy exactly the items named in their `ToolkitItems`
-list (`CLAUDE.md`, `settings.json`, `skills`, `scripts`, `cc-toolkit-wiki-brain`,
+list (`CLAUDE.md`, `settings.json`, `skills`, `scripts`, `agents`, `cc-toolkit-wiki-brain`,
 `statusline.js`, `drift-check.ps1`) — nothing else. Renaming or adding a top-level deployed
 folder means updating that list in **both** scripts, in lockstep, or it silently stops
 deploying.

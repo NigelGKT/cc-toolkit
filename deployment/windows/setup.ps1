@@ -60,7 +60,8 @@ $ClaudeHome = Join-Path $env:USERPROFILE '.claude'
 # 'cc-toolkit-wiki-brain' is the global-brain s.wiki vault (playbooks are folded inside it).
 # 'statusline.js' backs the settings.json statusLine command (context %/model/cwd/branch).
 # 'drift-check.ps1' backs the settings.json SessionStart hook (calls setup.ps1 -Check).
-$ToolkitItems = @('CLAUDE.md', 'settings.json', 'skills', 'scripts', 'hooks', 'cc-toolkit-wiki-brain', 'statusline.js', 'drift-check.ps1')
+# 'agents' holds global subagent roles (lean-builder, lean-reviewer) that the CLAUDE.md fan-out rule dispatches.
+$ToolkitItems = @('CLAUDE.md', 'settings.json', 'skills', 'scripts', 'hooks', 'agents', 'cc-toolkit-wiki-brain', 'statusline.js', 'drift-check.ps1')
 
 # Things we must NEVER deploy or overwrite (secrets / local overrides).
 $NeverTouch = @('.credentials.json', 'settings.local.json')

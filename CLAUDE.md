@@ -91,6 +91,12 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
 - Route out loud before researching. State the call in one line first ("N sources, spinning up a
   subagent" or "2 files, inline") so it is visible and correctable before the reads land in context.
   A missing line while reads pile up is the cue to stop and delegate.
+- Fan-out roles. Dispatch plan tasks to `lean-builder` and reviews to `lean-reviewer` (global roles in
+  `~/.claude/agents`: fewer tools, sonnet, high effort) instead of general-purpose, and set the model on
+  every dispatch. Input cost is the sum of every action's full context, so a long run gets dearer per
+  action as its history grows: keep a builder to about 25 actions, ending at a passing point with a
+  handoff note (max 20 lines, beside the report file) and status HANDOFF. The next builder gets the
+  brief plus that note. Use the default agent type only when a task needs connectors, web or nested agents.
 
 ## Session lifecycle
 - One task per session — when a task completes or context runs deep, say so and

@@ -230,3 +230,8 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 - Source: [[syntheses/2026-12-02-session-parallel-sessions-rule]]
 - New pages: [[syntheses/2026-12-02-session-parallel-sessions-rule]]
 - Updated: [[index]]
+
+## [2026-12-08 00:02] ingest | Session note - lean subagent roles
+- Source: [[syntheses/2026-12-08-session-lean-subagent-roles]]
+- New pages: [[syntheses/2026-12-08-session-lean-subagent-roles]]
+- Updated: [[index]]

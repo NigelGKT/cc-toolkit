@@ -82,7 +82,8 @@ CLAUDE_HOME="$HOME/.claude"
 # 'scripts' holds reusable cross-project utility scripts that skills call into (e.g. s.venv-setup).
 # 'cc-toolkit-wiki-brain' is the global-brain s.wiki vault (playbooks are folded inside it).
 # 'statusline.js' backs the settings.json statusLine command (context %/model/cwd/branch).
-TOOLKIT_ITEMS=(CLAUDE.md settings.json skills scripts cc-toolkit-wiki-brain statusline.js)
+# 'agents' holds global subagent roles (lean-builder, lean-reviewer) that the CLAUDE.md fan-out rule dispatches.
+TOOLKIT_ITEMS=(CLAUDE.md settings.json skills scripts agents cc-toolkit-wiki-brain statusline.js)
 
 # Things we must NEVER deploy or overwrite (secrets / local overrides).
 NEVER_TOUCH=(.credentials.json settings.local.json)

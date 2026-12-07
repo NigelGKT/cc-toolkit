@@ -5,14 +5,21 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-12-02.
+> Last updated: 2026-12-08.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: v1.34.0 - a standing rule for parallel agent sessions.**
+- **Latest: v1.35.0 - lean subagent roles for token-efficient fan-out.**
+  - Two global roles in `agents/`: `lean-builder` (start-up 17.1k tokens) and `lean-reviewer` (12.6k),
+    against about 51k for a general-purpose agent; both sonnet at high effort.
+  - New `CLAUDE.md` rule "Fan-out roles": dispatch to the lean roles, set the model every time, keep a builder
+    near 25 actions and hand off with a short note. Modelled saving on the BBQ build: 35% to 48% of input volume.
+  - `agents` joins the deploy item lists in both setup scripts and the README.
+  - Session note: `syntheses/2026-12-08-session-lean-subagent-roles`.
+- **Prior: v1.34.0 - a standing rule for parallel agent sessions.**
   - New `CLAUDE.md` section `## Parallel sessions`: overlapping work (shared behaviour, not just shared
     files) runs one session at a time; independent work may run in parallel, each in its own working copy.
   - Each parallel session states what it changes and relies on; the session that combines second owns the
