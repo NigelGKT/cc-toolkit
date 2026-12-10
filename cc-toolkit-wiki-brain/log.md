@@ -244,3 +244,7 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 ## [2026-12-10 12:57] ingest | Session note - agent roles locked, enforced by a hook
 - New pages: [[syntheses/2026-12-10-session-locked-agent-roles]]
 - Updated: [[index]]
+
+## [2026-12-10 15:01] ingest | Session note - every push needs the owner's own yes
+- New pages: [[syntheses/2026-12-10-session-push-gate]]
+- Updated: [[index]]

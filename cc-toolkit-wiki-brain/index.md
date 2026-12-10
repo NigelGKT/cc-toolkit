@@ -53,6 +53,7 @@ How the toolkit has failed — open questions with evidence attached, **not** se
 
 ## Syntheses
 
+- [[syntheses/2026-12-10-session-push-gate]] - 2026-12-10 - A wrap-up pushed 33 commits on a bundled confirmation despite a written no-git rule; a hook now forces the owner prompt on every push to a remote, and s.wrap-up bans git outright (v1.37.0)
 - [[syntheses/2026-12-10-session-locked-agent-roles]] - 2026-12-10 - Agent roles locked: each role carries its model and effort, and a hook denies overrides and role-less agent types. Four roles (builder, reviewer, researcher, planner); proven on a real build (v1.36.0)
 - [[syntheses/2026-12-08-session-lean-subagent-roles]] - 2026-12-08 - Subagent input is the sum of every action's full context; half of a 55.4M build was a 51k start-up bundle re-read per action. Shipped lean builder and reviewer roles (17.1k / 12.6k start) and a fan-out rule with a soft 25-action cap (v1.35.0)
 - [[syntheses/2026-12-02-session-parallel-sessions-rule]] - 2026-12-02 - Semantic clashes between parallel agent sessions merge silently and pass both suites; promoted a playbook and a short standing `## Parallel sessions` rule (gate overlap to one-at-a-time, parallelise only independent work, verify the combination) (v1.34.0)

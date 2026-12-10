@@ -7,6 +7,12 @@ description: End-of-session wrap-up ritual for any project. Runs autonomously �
 
 End-of-session ritual. Runs **autonomously** through the wiki note and a single plain-English summary, takes **one** confirmation, then writes CLAUDE.md and drafts the commit message. The only manual steps are the user's: staging, committing, pushing. This skill never runs `git commit`/`git add`/`git push`.
 
+**Git is off-limits for the whole skill, with no exceptions.** No `git add`, `git commit`, `git push`, remote branch deletion, or any other command that changes the repo or the remote.
+- An earlier request in the same session ("commit and push", "remove the old branch") does **not** carry into the wrap-up. The wrap-up never inherits git authority from the conversation around it.
+- The summary never lists commit, push or branch deletion as something the skill will do, and the gate sentence is never extended to cover them. The confirmation authorizes file writes only.
+- If the user asks for a commit, push or branch deletion during the wrap-up, finish the wrap-up first, then hand over the exact commands for the user to run. Doing it yourself needs a separate request outside the skill, and a push still goes through the push prompt.
+- Why: on 2026-12-10 a wrap-up folded "commit, push main, delete the old online branch" into its one confirmation and pushed 33 commits. A global hook now forces a prompt on every push; this rule keeps the skill from asking for one at all.
+
 There is exactly **one approval gate** in the whole flow: the layman's summary in Stages 1–3. Do not invent additional gates — do not ask permission to write the wiki note, do not ask before reading diffs, do not ask "should I proceed?" at each stage.
 
 ---
@@ -96,7 +102,7 @@ Plain English — what a non-engineer could follow. No code-path dumps. Two shor
 
 **Prose promotions (`concepts/` + `playbooks/`) are applied on the single confirmation**, not flagged: on confirm the skill distils each into the global brain (see the "On confirmation" write step) — **scrub project specifics from the body and record the source in `origin:` frontmatter** (see `cc-toolkit-wiki-brain/wiki-schema.md`). **Code/contract promotions stay flag-only** — a command, skill, or global-`CLAUDE.md` rule needs real implementation, not a distilled note, so name it as a candidate and leave it for the user to action manually. This all rides the **same single gate** — never add a second gate for it. If nothing generalizes, say "nothing to promote" and move on.
 
-Then ONE gate, one sentence: *"Confirm to apply, or flag anything to fix."*
+Then ONE gate, one sentence, word for word: *"Confirm to apply, or flag anything to fix."* Never add git actions to it (see "Git is off-limits" above).
 
 ### On confirmation
 

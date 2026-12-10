@@ -12,7 +12,13 @@
 
 ## Where we are
 
-- **Latest: v1.36.0 - agent roles locked to their model and effort, enforced by a hook.**
+- **Latest: v1.37.0 - every push needs the owner's own yes.**
+  - `hooks/push-gate.js` (PreToolUse on Bash and PowerShell) asks on any `git push` to a remote, branch deletes included,
+    in every permission mode; a push to `.` passes.
+  - `s.wrap-up` bans all git: earlier in-session requests never carry in, the gate covers file writes only.
+  - Cause: a BBQ wrap-up pushed 33 commits and deleted an online branch on its single confirmation.
+  - Session note: `syntheses/2026-12-10-session-push-gate`.
+- **Prior: v1.36.0 - agent roles locked to their model and effort, enforced by a hook.**
   - Four roles: `lean-builder` (sonnet, high), `lean-reviewer` (now opus, high), and new read-only
     `lean-researcher` and `lean-planner` (opus, xhigh).
   - `hooks/agent-roles.js` (PreToolUse on `Agent`) denies model or effort overrides and the role-less
@@ -148,6 +154,8 @@
 
 ## Next step
 
+- **Confirm the push prompt shows in auto mode** on the next real push; if a push goes through unasked, the hook `ask` is not
+  honoured there and the gate needs another mechanism.
 - **Measure the locked roles' token saving** on the next subagent-driven build against the 55.4M
   baseline (2026-12-08 note), and confirm the `agent-roles` hook never blocks a legitimate dispatch.
 - **Build the reply-style drift check — no longer a "decide whether".** `CLAUDE.md` holds the full
