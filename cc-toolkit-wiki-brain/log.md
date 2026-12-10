@@ -235,3 +235,12 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 - Source: [[syntheses/2026-12-08-session-lean-subagent-roles]]
 - New pages: [[syntheses/2026-12-08-session-lean-subagent-roles]]
 - Updated: [[index]]
+
+## [2026-12-10 12:49] promote | Front door with a boundary test; prove leftovers unused before deleting
+- Source: BBQ Sales Analytics session note 2026-12-10 (FeedMe pipeline folder move)
+- New pages: [[concepts/front-door-with-boundary-test]], [[playbooks/prove-leftovers-unused-before-deleting]]
+- Updated: [[index]]
+
+## [2026-12-10 12:57] ingest | Session note - agent roles locked, enforced by a hook
+- New pages: [[syntheses/2026-12-10-session-locked-agent-roles]]
+- Updated: [[index]]

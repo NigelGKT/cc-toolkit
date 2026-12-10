@@ -91,12 +91,14 @@ and client-specific context belongs in project-level CLAUDE.md, not here.
 - Route out loud before researching. State the call in one line first ("N sources, spinning up a
   subagent" or "2 files, inline") so it is visible and correctable before the reads land in context.
   A missing line while reads pile up is the cue to stop and delegate.
-- Fan-out roles. Dispatch plan tasks to `lean-builder` and reviews to `lean-reviewer` (global roles in
-  `~/.claude/agents`: fewer tools, sonnet, high effort) instead of general-purpose, and set the model on
-  every dispatch. Input cost is the sum of every action's full context, so a long run gets dearer per
+- Fan-out roles. Four locked roles in `~/.claude/agents`: `lean-builder` (plan tasks; sonnet, high),
+  `lean-reviewer` (reviews; opus, high), `lean-researcher` (investigation and web reads; opus, xhigh,
+  read-only) and `lean-planner` (planning; opus, xhigh, read-only). Each role carries its own model and
+  effort: never pass `model` or `effort` on a dispatch. The `agent-roles` hook enforces this: it denies
+  overrides and the general-purpose, Explore, Plan and fork types, and asks on unknown types. Input cost is the sum of every action's full context, so a long run gets dearer per
   action as its history grows: keep a builder to about 25 actions, ending at a passing point with a
   handoff note (max 20 lines, beside the report file) and status HANDOFF. The next builder gets the
-  brief plus that note. Use the default agent type only when a task needs connectors, web or nested agents.
+  brief plus that note. A task that needs connectors or nested agents is my call, since the hook denies general-purpose.
 
 ## Session lifecycle
 - One task per session — when a task completes or context runs deep, say so and

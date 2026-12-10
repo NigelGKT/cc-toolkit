@@ -1,10 +1,11 @@
 # Global Brain — Index
 
 The cross-project knowledge well. Deploys to every machine via `cc-toolkit`.
-Last updated: 2026-12-02.
+Last updated: 2026-12-10.
 
 ## Concepts
 
+- [[concepts/front-door-with-boundary-test]] - give a subsystem one small front-door module and a source-text test that fails if the consumer reaches past it; the internals become free to move
 - [[concepts/independent-diagnostic-field]] — when two versions of a computed record disagree, aggregate agreement rates hide the answer. Find a field independent of what you changed, and read the **direction** of its disagreements: near-unanimous one-way means one record is systematically incomplete, not that the calculation is wrong
 - [[concepts/fifo-vs-vwap-cost-basis]] — realized (FIFO) vs floating (VWAP) attribution, and unifying on FIFO-remainder
 - [[concepts/convert-at-edge-display-lens]] — present values in a chosen unit without mutating state
@@ -21,6 +22,7 @@ Last updated: 2026-12-02.
 
 Client-agnostic lessons and checklists — see [[playbooks/README|playbooks/]] for the zone's charter.
 
+- [[playbooks/prove-leftovers-unused-before-deleting]] - after a move, prove old files are unused by moving them aside, running every check and comparing outputs byte for byte, then restoring them for the owner to delete
 - [[playbooks/port-spreadsheet-dashboard-against-pinned-numbers]] — rebuilding a trusted spreadsheet dashboard: prove the rules reproduce its figures before building, pin them as tests, check whether "raw" is really raw
 - [[playbooks/hand-over-commands-in-code-blocks]] — commands a person must type go in code blocks; ordinary Markdown silently eats backslashes and the command fails
 - [[playbooks/build-then-swap-for-write-once-state]] — a long job writing incrementally into a write-once store leaves partial state on interruption that **blocks its own retry**. Build into a scratch file, swap atomically on success; idempotence comes free
@@ -51,6 +53,7 @@ How the toolkit has failed — open questions with evidence attached, **not** se
 
 ## Syntheses
 
+- [[syntheses/2026-12-10-session-locked-agent-roles]] - 2026-12-10 - Agent roles locked: each role carries its model and effort, and a hook denies overrides and role-less agent types. Four roles (builder, reviewer, researcher, planner); proven on a real build (v1.36.0)
 - [[syntheses/2026-12-08-session-lean-subagent-roles]] - 2026-12-08 - Subagent input is the sum of every action's full context; half of a 55.4M build was a 51k start-up bundle re-read per action. Shipped lean builder and reviewer roles (17.1k / 12.6k start) and a fan-out rule with a soft 25-action cap (v1.35.0)
 - [[syntheses/2026-12-02-session-parallel-sessions-rule]] - 2026-12-02 - Semantic clashes between parallel agent sessions merge silently and pass both suites; promoted a playbook and a short standing `## Parallel sessions` rule (gate overlap to one-at-a-time, parallelise only independent work, verify the combination) (v1.34.0)
 - [[syntheses/2026-11-29-session-setup-script-safety]] - 2026-11-29 - Setup previews no longer install anything, synced skills are never harvested, deploy keeps the machine's model preferences (v1.33.0)

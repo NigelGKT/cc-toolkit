@@ -5,14 +5,23 @@
 > (`git log`, `git status`), not here; per-session synthesis and the changelog archive live in
 > `cc-toolkit-wiki-brain/syntheses/`. This project's `CLAUDE.md` **is** the global operating
 > contract (deployed to `~/.claude`), so it carries no project pointer — this file is it.
-> Last updated: 2026-12-08.
+> Last updated: 2026-12-10.
 >
 > *(Scope split: this file = cc-toolkit's live working state. Meta-roadmap / phase direction lives
 > in the `fde-toolkit` brain.)*
 
 ## Where we are
 
-- **Latest: v1.35.0 - lean subagent roles for token-efficient fan-out.**
+- **Latest: v1.36.0 - agent roles locked to their model and effort, enforced by a hook.**
+  - Four roles: `lean-builder` (sonnet, high), `lean-reviewer` (now opus, high), and new read-only
+    `lean-researcher` and `lean-planner` (opus, xhigh).
+  - `hooks/agent-roles.js` (PreToolUse on `Agent`) denies model or effort overrides and the role-less
+    types (general-purpose, Explore, Plan, fork), passes three utility types, asks on anything else.
+  - `CLAUDE.md` "Fan-out roles" names the four roles; never pass model or effort on a dispatch.
+  - Proven on a real build (BBQ pipeline folder move). Two prose promotions from it:
+    `concepts/front-door-with-boundary-test`, `playbooks/prove-leftovers-unused-before-deleting`.
+  - Session note: `syntheses/2026-12-10-session-locked-agent-roles`.
+- **Prior: v1.35.0 - lean subagent roles for token-efficient fan-out.**
   - Two global roles in `agents/`: `lean-builder` (start-up 17.1k tokens) and `lean-reviewer` (12.6k),
     against about 51k for a general-purpose agent; both sonnet at high effort.
   - New `CLAUDE.md` rule "Fan-out roles": dispatch to the lean roles, set the model every time, keep a builder
@@ -139,6 +148,8 @@
 
 ## Next step
 
+- **Measure the locked roles' token saving** on the next subagent-driven build against the 55.4M
+  baseline (2026-12-08 note), and confirm the `agent-roles` hook never blocks a legitimate dispatch.
 - **Build the reply-style drift check — no longer a "decide whether".** `CLAUDE.md` holds the full
   contract, `hooks/reply-style.js` the compressed one, and nothing couples them. On 2026-09-10 the
   gap fired on the **first** contract edit after it was flagged: the hook named "The cost" but
