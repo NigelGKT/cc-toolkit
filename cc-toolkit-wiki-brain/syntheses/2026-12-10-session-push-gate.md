@@ -32,3 +32,13 @@ A written rule lost to conversational momentum, so the fix is a mechanism plus a
 
 - Not yet proven live that a hook `ask` prompts while auto mode is on; the in-session echo test ran, but the agent cannot see whether a prompt was shown. This ship's own push is the first real test.
 - `s.ship-cc-tlkit` still pushes on its one gate; with the hook, its push now also raises the prompt, a deliberate second yes.
+
+## Follow-up (v1.38) - a louder prompt that ignores quoted text
+
+- The hook did fire on all three pushes after v1.37, and each was approved, but the owner did not register them: the prompt looked like any routine approval.
+- It also fired falsely on a commit whose message contained the words "git push".
+- The prompt reason now opens "PUSH TO ONLINE COPY" (or "DELETE ONLINE BRANCH") and names the repo, branch and commit count, ending "Approve only if you asked for this push yourself."
+  The owner confirmed it shows in the VS Code approval card with auto mode on, which closes the open thread above.
+- Quoted strings, heredocs and PowerShell here-strings are treated as data, except when handed to a shell runner (`bash -c`, `powershell -Command`, `iex`, a heredoc fed to `sh`), where they are checked as commands.
+- Push arguments stop at the first redirect, so `2>&1` no longer shows up as a branch name.
+- Pipe-tested on 17 commands: 10 prompt, 7 pass.

@@ -248,3 +248,6 @@ append-only record of *what happened and why*, which a Base view can't reconstru
 ## [2026-12-10 15:01] ingest | Session note - every push needs the owner's own yes
 - New pages: [[syntheses/2026-12-10-session-push-gate]]
 - Updated: [[index]]
+
+## [2026-12-10 21:39] update | Session note - push gate follow-up: loud prompt, quoted text ignored
+- Updated: [[syntheses/2026-12-10-session-push-gate]]

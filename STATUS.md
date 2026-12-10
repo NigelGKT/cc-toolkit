@@ -12,7 +12,13 @@
 
 ## Where we are
 
-- **Latest: v1.37.0 - every push needs the owner's own yes.**
+- **Latest: v1.38.0 - the push prompt is loud and ignores quoted text.**
+  - The prompt reason opens "PUSH TO ONLINE COPY" (or "DELETE ONLINE BRANCH") with repo, branch and commit count;
+    confirmed visible in the VS Code approval card while auto mode is on.
+  - Commit messages, quoted strings, heredocs and here-strings no longer trigger it; a push handed to a shell runner
+    (`bash -c`, `powershell -Command`, a heredoc fed to `sh`) still does. Pipe-tested on 17 commands.
+  - Session note: `syntheses/2026-12-10-session-push-gate` (follow-up section).
+- **Prior: v1.37.0 - every push needs the owner's own yes.**
   - `hooks/push-gate.js` (PreToolUse on Bash and PowerShell) asks on any `git push` to a remote, branch deletes included,
     in every permission mode; a push to `.` passes.
   - `s.wrap-up` bans all git: earlier in-session requests never carry in, the gate covers file writes only.
@@ -154,8 +160,7 @@
 
 ## Next step
 
-- **Confirm the push prompt shows in auto mode** on the next real push; if a push goes through unasked, the hook `ask` is not
-  honoured there and the gate needs another mechanism.
+- **Watch for push-gate false prompts or misses** in normal use; `gh` commands that push are still uncovered.
 - **Measure the locked roles' token saving** on the next subagent-driven build against the 55.4M
   baseline (2026-12-08 note), and confirm the `agent-roles` hook never blocks a legitimate dispatch.
 - **Build the reply-style drift check — no longer a "decide whether".** `CLAUDE.md` holds the full
